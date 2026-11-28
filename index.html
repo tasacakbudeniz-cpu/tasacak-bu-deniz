@@ -1287,7 +1287,7 @@ window.rankNet=function(){const r=rk=='m'?'m':'w',W=r=='w';netRank(r);const c=NE
  let out='<div class="c s">Yükleniyor…</div>',tot='';
  if(c&&c.rows){const all=merged(r),view=RFLT?all.filter(x=>x.bi==null):all,top=view.slice(0,100);out=top.map((x,i)=>row(x,i+1)).join('');
   const ex=view.slice(100).map((x,k)=>[x,k+101]).filter(([x])=>x.bi==null);
-  if(ex.length)out+='<div class="s" style="text-align:center">⋯ gerçek oyuncular ⋯</div>'+ex.map(([x,i])=>row(x,i)).join('');
+  if(ex.length)out+='<div class="s" style="text-align:center">⋯</div>'+ex.map(([x,i])=>row(x,i)).join('');
   if(RFLT&&!view.length)out='<div class="c s">Henüz gerçek oyuncu puanı yok. İlk puanı sen yaz! 🏆</div>';
   tot=' · 👥 '+((c.tot||0)+nBots())+' oyuncu ('+nBots()+' bot)'}
  return`<h2>🏆 Sıralama</h2><div class="r"><button class="${sel('w')}" style="padding:10px" onclick="rk='w';draw()">Haftalık</button><button class="${sel('m')}" style="padding:10px" onclick="rk='m';draw()">Aylık</button></div>
