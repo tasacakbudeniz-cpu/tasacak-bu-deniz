@@ -279,15 +279,15 @@ function reg(k,it,ad,fn){HUB[k][1].push([it[0],it[1],it[2],"go('"+ad+"')"]);SUBS
 // core.js — durum, lig/kupa sistemi, efektler, ana sekmeler
 const AV=["🌊","⚓","🐟","🏔️","🌿","🔥","🦅","🌙","⛵","🍃","🌧️","🎻"],TT=["Çırak","Hamsi Avcısı","Dalgakıran","Kaptan","Reis","Karadeniz Efsanesi"],PF=["Karadeniz","Hamsi","Esme","Adil","Trabzon","Dalga","Koçari","Furtuna","Sürmene","Of","Arsin","Sisli","Yayla","Horon","Kemençe","Laz","Fındık","Çay","Mavi","Derin"],SF=["Kral","Avcısı","Fan","61","_58","Kaptan","Reis","07","Ustası","Efsane","Gözü","Hayranı","TV","Delisi","Aşkı","Dalga"];
 // Canlı botlar: sayıları günden güne artar (30→80), her biri kendi hızıyla saat saat oyun oynar
-const nBots=()=>Math.min(300,60+Math.max(0,Math.floor((Date.now()-Date.UTC(2026,9,30))/864e5))*8);
+const nBots=()=>500;
 const TA=[.7,.75,.8,.85,.9,1],TS=[6.5,5.6,4.8,4.0,3.3,2.5];
 const bot=i=>{const r=rng('bot'+i),k0=Math.floor(r()*2200),tr=1+Math.min(5,Math.floor(k0/2200*6));r();return{i,n:PF[i%20]+SF[(i*7+3)%16]+(i>=80?i%97+3:''),k0,tr,sk:TA[tr-1],ts:TS[tr-1],av:Math.floor(r()*8),rate:.03+.3*Math.pow(r(),2.2),lv:tr}};
 const BOTS=Array.from({length:30},(_,i)=>bot(i).n),wst=w=>(w*7-3)*864e5;
-function bw(i,w,hrs){const b=bot(i),r=rng('bw'+i+'_'+w),h0=new Date(wst(w)).getHours();let s=0,last=-9;for(let h=0;h<168;h++){const hod=(h0+h)%24,act=hod<6?.2:hod<12?.6:hod<18?.9:1.7,n=Math.floor(b.rate*act+r());for(let g=0;g<n;g++){const t=h+r(),p=Math.round((250+Math.floor(r()*700))*(.8+.07*b.tr));if(t<=hrs){s+=p;last=t}}if(h>hrs)break}return{s,last}}
+function bw(i,w,hrs){const b=bot(i),r=rng('bw'+i+'_'+w),h0=new Date(wst(w)).getHours();let s=0,last=-9;for(let h=0;h<168;h++){const hod=(h0+h)%24,act=hod<6?.2:hod<12?.6:hod<18?.9:1.7,n=Math.floor(b.rate*act+r());for(let g=0;g<n;g++){const t=h+r(),p=Math.round((250+Math.floor(r()*700))*(.8+.07*b.tr)/8);if(t<=hrs){s+=p;last=t}}if(h>hrs)break}return{s,last}}
 function bk2(i){const b=bot(i),d=Math.floor(Date.now()/864e5),f=(Date.now()/864e5)%1,x=j=>(rng('kd'+i+'_'+j)()-.5)*80;let s=0;for(let j=0;j<30;j++)s+=x(d-j);return Math.max(0,Math.round(b.k0+s+f*(x(d+1)-x(d-29))))}
-function wlive(){const w=wk(),h=(Date.now()-wst(w))/36e5;return Array.from({length:nBots()},(_,i)=>{const x=bw(i,w,h);return[bot(i).n,x.s,0,h-x.last<2]})}
-function bm(i,mk,hrs){const b=bot(i),r=rng('bm'+i+'_'+mk),mx=new Date(Math.floor(mk/12),mk%12+1,0).getDate()*24;let s=0;for(let h=0;h<Math.min(hrs,mx);h++){const hod=h%24,act=hod<6?.2:hod<12?.6:hod<18?.9:1.7,n=Math.floor(b.rate*act+r());for(let g=0;g<n;g++)s+=Math.round((250+Math.floor(r()*700))*(.8+.07*b.tr))}return s}
-const mlive=()=>{const d=new Date(),mk=d.getFullYear()*12+d.getMonth(),h=(Date.now()-new Date(d.getFullYear(),d.getMonth(),1).getTime())/36e5;return Array.from({length:nBots()},(_,i)=>[bot(i).n,bm(i,mk,h),0,0])},mkb=()=>mlive().concat([[S.n,S.mo,1,0]]).sort((a,b)=>b[1]-a[1]);
+function wlive(){const w=wk(),h=(Date.now()-wst(w))/36e5;return Array.from({length:nBots()},(_,i)=>{const x=bw(i,w,h);return[bot(i).n,x.s,0,h-x.last<2,i]})}
+function bm(i,mk,hrs){const b=bot(i),r=rng('bm'+i+'_'+mk),mx=new Date(Math.floor(mk/12),mk%12+1,0).getDate()*24;let s=0;for(let h=0;h<Math.min(hrs,mx);h++){const hod=h%24,act=hod<6?.2:hod<12?.6:hod<18?.9:1.7,n=Math.floor(b.rate*act+r());for(let g=0;g<n;g++)s+=Math.round((250+Math.floor(r()*700))*(.8+.07*b.tr)/8)}return s}
+const mlive=()=>{const d=new Date(),mk=d.getFullYear()*12+d.getMonth(),h=(Date.now()-new Date(d.getFullYear(),d.getMonth(),1).getTime())/36e5;return Array.from({length:nBots()},(_,i)=>[bot(i).n,bm(i,mk,h),0,0,i])},mkb=()=>mlive().concat([[S.n,S.mo,1,0]]).sort((a,b)=>b[1]-a[1]);
 const LG=[["Bronz","🥉",0,"#cd7f32"],["Gümüş","🥈",200,"#cfd8e3"],["Altın","🥇",500,"#ffd24a"],["Platin","💠",900,"#6fe3ff"],["Elmas","💎",1400,"#7aa2ff"],["Efsane","👑",2000,"#ff5de0"]],CT={cast:"Oyuncular",g:"Yapım & Genel",s1:"Sezon 1",s2:"Sezon 2"},CTN=t=>CT[t]||({tf:'Doğru/Yanlış',who:'Karakterler'}[t]||t);
 const M=[["Bir oyun bitir",1,20],["10 doğru cevap ver",10,30],["Günlük turnuvayı çöz",1,40],["Teori Köşesi'nde 1 teori yaz",1,25],["1 mini oyun oyna",1,25]];
 const D={n:"Oyuncu",av:0,bio:"Karadeniz'in dalgalarıyla büyüdüm 🌊",k:100,x:0,c:50,m:0,w:0,co:0,to:0,bs:0,pf:0,dn:0,ds:0,ld:"",md:"",mp:[0,0,0],mc:[0,0,0],dd:"",b:{},sd:0,tf:0,kb:0,ch:0,sh:0,bu:0,qt:0,cb:0,pk:0,fp:"",lp:"",cards:{},own:[],eq:{frame:"",title:"",theme:""},wk:0,wp:0,wkb:0,snd:1,mus:0,vib:1,club:[],ws:0,bws:0,cat:{},wr:[],hist:[],th:[100],rec:{},chest:"",ob:0,ew:{},er:{},mb:0,fb:0,ra:0,spd:"",spn:0,dl:null,gd:"",gn:0,gh:0,cu:0,cud:"",cv:0,cvd:"",mo:0,mk:0,hk:"",hu:0,ex:0,cr:0,ad:"",an:0,pic:"",fav:-1,rep:[],rp:[],sn:{}};
@@ -800,13 +800,13 @@ function lbPost(id,v,mode){S.lb=S.lb||{};const o=S.lb[id]||0,n=mode=='add'?o+v:M
 function lbSync(){if(typeof NET=='undefined'||!NET.on||!NET.uid)return;for(const b of LBS){if(b.quiz)continue;const v=(S.lb||{})[b.id]||0;if(v>(LBO[b.id]||0)&&Date.now()-(LBT[b.id]||0)>16e3){LBT[b.id]=Date.now();const w=v;nset('lbg/'+b.id+'/p/'+NET.uid,{n:{stringValue:String(S.un||S.n||'Oyuncu').slice(0,20)},av:{integerValue:String(S.av||0)},v:{integerValue:String(Math.min(w,100000))}}).then(()=>{LBO[b.id]=w}).catch(()=>{LBT[b.id]=0})}}}
 setInterval(lbSync,30000);
 function lbRows(id){const b=LBS.find(x=>x.id==id),me=(S.lb||{})[id]||0,n=S.un||S.n||'Sen';
- if(b.quiz)return wkb().map(x=>({n:x[0],v:x[1],me:!!x[2]})).sort((a,c)=>c.v-a.v);
+ if(b.quiz)return wkb().map(x=>({n:x[0],v:x[1],me:!!x[2],bi:x[4]})).sort((a,c)=>c.v-a.v);
  const real=((LBC[id]||{}).rows||[]).filter(x=>!x.me);let rows=real.slice();
- if(real.length<15){const g=1+Math.min(.8,Math.max(0,(Date.now()-Date.UTC(2026,9,30))/864e5)*.01),have=new Set(real.map(x=>x.n));for(let i=0;i<40;i++){const nm=bot(i).n;if(have.has(nm))continue;rows.push({n:nm,v:Math.round(b.scale*g*(.15+.85*Math.pow(rng('lb'+id+i)(),2)))})}}
+ if(real.length<15){const g=1+Math.min(.8,Math.max(0,(Date.now()-Date.UTC(2026,9,30))/864e5)*.01),have=new Set(real.map(x=>x.n));for(let i=0;i<40;i++){const nm=bot(i).n;if(have.has(nm))continue;rows.push({n:nm,bi:i,v:Math.round(b.scale*g*(.15+.85*Math.pow(rng('lb'+id+i)(),2)))})}}
  rows.push({n,v:me,me:1});return rows.sort((a,c)=>c.v-a.v)}
 async function lbLoad(){if(typeof NET=='undefined'||!NET.on||typeof fq!='function')return;for(const b of LBS){if(b.quiz)continue;const c=LBC[b.id];if(c&&Date.now()-c.t<6e4)continue;LBC[b.id]={...c,t:Date.now()};try{const r=await fq('lbg/'+b.id,'p',{orderBy:[{field:{fieldPath:'v'},direction:'DESCENDING'}],limit:20});LBC[b.id]={t:Date.now(),rows:r.map(x=>({n:x.n,v:x.v,me:x.id==NET.uid}))}}catch(e){}}
  const e=$('#lbs');if(e&&tab=='home'){const x=e.scrollLeft;e.innerHTML=LBS.map(lbCard).join('');e.scrollLeft=x}}
-const lbRow=(x,i)=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 6px;font-size:13px;border-radius:8px;${x.me?'font-weight:800;background:#ffffff2a;outline:1px solid #f5b942':''}"><span>${['🥇','🥈','🥉'][i]||(i+1)+'.'} ${esc(x.n)}</span><b>${x.v}</b></div>`;
+const lbRow=(x,i)=>`<div ${x.bi!=null?`onclick="event.stopPropagation();openBot(${x.bi})"`:''} style="display:flex;justify-content:space-between;gap:8px;padding:4px 6px;font-size:13px;border-radius:8px;${x.bi!=null?'cursor:pointer;':''}${x.me?'font-weight:800;background:#ffffff2a;outline:1px solid #f5b942':''}"><span>${['🥇','🥈','🥉'][i]||(i+1)+'.'} ${esc(x.n)}${x.bi!=null?' 🤖':''}</span><b>${x.v}</b></div>`;
 function lbCard(b){const r=lbRows(b.id),mi=r.findIndex(x=>x.me);return`<div onclick="${b.quiz?"nav('rank')":`LBV='${b.id}';go('lbv')`}" style="min-width:86%;scroll-snap-align:start;border-radius:20px;padding:14px;background:linear-gradient(135deg,${b.c});cursor:pointer"><div class="r"><b style="font-size:16px">${b.emoji} ${b.name}</b><span class="s">Tümü ›</span></div><div class="s" style="margin:2px 0 8px;opacity:.85">${b.sub||''}</div>${r.slice(0,5).map(lbRow).join('')}${mi>4?`<div class="s" style="text-align:center">⋯</div>${lbRow(r[mi],mi)}`:''}</div>`}
 function lbHome(){setTimeout(lbLoad,80);return`<h3>🏆 SIRALAMALAR</h3><div id="lbs" style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px">${LBS.map(lbCard).join('')}</div><div class="s" style="text-align:center;margin:2px 0 14px">← kaydır →</div>`}
 function lbv(){const b=LBS.find(x=>x.id==LBV)||LBS[1],r=lbRows(b.id),mi=r.findIndex(x=>x.me);setTimeout(lbLoad,80);
@@ -1265,6 +1265,69 @@ window.adSave=async()=>{const clean=a=>a.filter(o=>Object.values(o).some(v=>Stri
  const prev=await docGet('main');await docSet('prev',prev);await docSet('main',c);D=c;DIRTY=0;toast('✅ Yayınlandı');draw()}catch(e){msg('Kaydedilmedi: '+e.message)}};
 window.adUndo=async()=>{msg('Geri alınıyor...');try{const p=await docGet('prev');if(!p||!Object.keys(p).length){msg('Geri alınacak kayıt yok');return}const cur=await docGet('main');await docSet('prev',cur);await docSet('main',p);D=norm(p);DIRTY=0;draw();toast('↩ Önceki hal geri yüklendi')}catch(e){msg('Hata: '+e.message)}};
 window.adOpen=adOpen;
+})();
+</script>
+<script>// botlar.js — 500 etiketli bot: birleşik sıralama, hareket, profil ve oyun bazlı istatistik
+(function(){
+const BC={};let RFLT=0;window.rfset=v=>{RFLT=v;draw()};
+function mInfo(){const d=new Date(),mk=d.getFullYear()*12+d.getMonth();return{mk,h:(Date.now()-new Date(d.getFullYear(),d.getMonth(),1).getTime())/36e5}}
+function bList(r,back){const key=r+'_'+(back||0),c=BC[key];if(c&&Date.now()-c.t<6e4)return c.v;const N=nBots(),a=[];
+ if(r=='w'){const w=wk(),h=(Date.now()-wst(w))/36e5;for(let i=0;i<N;i++){const x=bw(i,w,Math.max(0,h-(back||0)));a.push({i,n:bot(i).n,p:x.s,act:h-x.last<2})}}
+ else{const m=mInfo();for(let i=0;i<N;i++)a.push({i,n:bot(i).n,p:bm(i,m.mk,Math.max(0,m.h-(back||0))),act:0})}
+ a.sort((x,y)=>y.p-x.p);BC[key]={t:Date.now(),v:a};return a}
+function bDelta(r){const now=bList(r,0),old=bList(r,3),pr={};old.forEach((x,k)=>pr[x.i]=k);const d={};now.forEach((x,k)=>d[x.i]=pr[x.i]-k);return d}
+function merged(r){const c=NET.c[r],B=bList(r,0),R=((c&&c.rows)||[]).map(x=>({n:x.n,p:x.p,me:x.me}));
+ if(c&&c.me&&c.me.p>0&&!R.some(x=>x.me))R.push({n:S.n,p:c.me.p,me:1,off:1});
+ return R.concat(B.map(x=>({n:x.n,p:x.p,bi:x.i,act:x.act}))).sort((a,b)=>b.p-a.p)}
+function myRank(r,all){const c=NET.c[r];const k=all.findIndex(x=>x.me);if(k>=0)return k+1;const mp=(c&&c.me&&c.me.p)||0,above=bList(r,0).filter(x=>x.p>mp).length;return(c&&c.me?c.me.rank:1)+above}
+window.rankNet=function(){const r=rk=='m'?'m':'w',W=r=='w';netRank(r);const c=NET.c[r],nd=new Date(),left=W?7-dow():new Date(nd.getFullYear(),nd.getMonth()+1,0).getDate()-nd.getDate()+1,sel=x=>x==r?'b':'g',
+ RW=W?[0,'+300 🐟','+200 🐟','+120 🐟','+60 🐟','+60 🐟']:[0,'+1000 🐟','+600 🐟','+400 🐟','+200 🐟','+200 🐟'],dl=bDelta(r);
+ const row=(x,i)=>{const bt=x.bi!=null,dv=bt?dl[x.bi]:0,ar=!bt?'':dv>0?`<span style="color:#6fe39a;font-size:11px"> ▲${dv}</span>`:dv<0?`<span style="color:#ff8a8a;font-size:11px"> ▼${-dv}</span>`:'';
+  return`<div class="c r ${x.me?'hl':''}" ${bt?`onclick="openBot(${x.bi})"`:`onclick="toast('👤 Gerçek oyuncu · profil bilgisi gizli')"`} style="cursor:pointer"><span>${i<=3?['🥇','🥈','🥉'][i-1]:i+'.'} ${esc(x.n)}${bt?` 🤖${x.act?' <span title="Şu an aktif">🟢</span>':''}`:''}${ar}</span><span><b>${x.p}</b>${RW[i]?` <span class="s">${RW[i]}</span>`:''}</span></div>`};
+ let out='<div class="c s">Yükleniyor…</div>',tot='';
+ if(c&&c.rows){const all=merged(r),view=RFLT?all.filter(x=>x.bi==null):all,top=view.slice(0,100);out=top.map((x,i)=>row(x,i+1)).join('');
+  const ex=view.slice(100).map((x,k)=>[x,k+101]).filter(([x])=>x.bi==null);
+  if(ex.length)out+='<div class="s" style="text-align:center">⋯ gerçek oyuncular ⋯</div>'+ex.map(([x,i])=>row(x,i)).join('');
+  if(RFLT&&!view.length)out='<div class="c s">Henüz gerçek oyuncu puanı yok. İlk puanı sen yaz! 🏆</div>';
+  tot=' · 👥 '+((c.tot||0)+nBots())+' oyuncu ('+nBots()+' bot)'}
+ return`<h2>🏆 Sıralama</h2><div class="r"><button class="${sel('w')}" style="padding:10px" onclick="rk='w';draw()">Haftalık</button><button class="${sel('m')}" style="padding:10px" onclick="rk='m';draw()">Aylık</button></div>
+<div class="c hl"><div class="r"><b>${W?'🗓️ Haftanın 1.’si':'🏆 Ayın 1.’si'}</b><b>${W?'+300':'+1.000'} 🐟</b></div><div class="s">Hamsi hediyesi · ${left} gün kaldı${tot}</div></div>${out}
+<div class="s" style="margin-top:8px">🤖 simgeli oyuncular bottur (simülasyon); bir bota dokunarak profilini ve istatistiklerini görebilirsin. ▲▼ son 3 saatteki sıra değişimi. Sıra yaklaşık 1 dakikada bir güncellenir. <u onclick="go('prize')">Kurallar</u></div>`};
+rkT=(r,i)=>{if(!(NET.on&&NET.c[r]&&NET.c[r].me))return' · '+(i+1)+'. sıra';return' · '+myRank(r,merged(r))+'. sıra'};
+const _wk0=wkCard;wkCard=(wi,W)=>{const c=NET.on&&NET.c.w;if(!c||!c.me)return _wk0(wi,W);const all=merged('w'),mr=myRank('w',all);return`<div class="c" onclick="nav('rank');rk='w';draw()"><div class="r"><b>🗓️ Haftalık sıralama</b><span class="chip">${mr}. / ${(c.tot||0)+nBots()}</span></div><div class="s" style="margin-top:6px">${mr>1?'Bir üst sıraya çıkmak için düello oyna!':'Haftanın lideri sensin! 👑'}</div></div>`};
+setInterval(()=>{if(typeof tab!='undefined'&&tab=='rank'&&!sub&&!document.getElementById('bp'))draw()},45000);
+// ---- profil ----
+function bwD(i,w,hrs){const b=bot(i),r=rng('bw'+i+'_'+w),h0=new Date(wst(w)).getHours(),d=Array(7).fill(0);for(let h=0;h<168;h++){const hod=(h0+h)%24,act=hod<6?.2:hod<12?.6:hod<18?.9:1.7,n=Math.floor(b.rate*act+r());for(let g=0;g<n;g++){const t=h+r(),p=Math.round((250+Math.floor(r()*700))*(.8+.07*b.tr)/8);if(t<=hrs)d[Math.floor(h/24)]+=p}if(h>hrs)break}return d}
+const fmt=n=>Math.round(n).toLocaleString('tr-TR');
+function stats(i){const b=bot(i),R=rng('bs'+i),w=wk(),m=mInfo(),hw=(Date.now()-wst(w))/36e5,bwk=bw(i,w,hw),wp=bwk.s,mp=bm(i,m.mk,m.h);
+ let tot3=0;for(let k=0;k<3;k++){const mk=m.mk-k;tot3+=bm(i,mk,k?744:m.h)}
+ const avg=Math.round(600*(.8+.07*b.tr)/8),t=b.tr,mxs=1+t*.45,
+ dg=Math.round(tot3/avg),wr=Math.min(88,Math.round(34+t*6+R()*6)),streak=2+t+Math.floor(R()*4),
+ qg=Math.round((20+R()*90)*mxs),kg=Math.round((15+R()*70)*mxs),fg=Math.round((25+R()*140)*mxs),kim=Math.round((10+R()*50)*mxs),kel=Math.round((8+R()*40)*mxs),pl=Math.round((3+R()*10)*(.6+t*.25));
+ const games=[
+  {n:'⚔️ Quiz Arenası (Düello)',g:dg,best:'Seri '+streak,pts:tot3,note:`Kazanma %${wr} · ort. ${b.ts.toFixed(1)} sn`},
+  {n:'🧠 Quiz',g:qg,best:Math.round(b.sk*100)+'% doğru',pts:qg*Math.round(55+t*14),note:'Bölüm ve günlük sorular'},
+  {n:'🃏 Kart Eşleştirme',g:kg,best:Math.max(9,Math.round(26-t*2.4+R()*4))+' hamle',pts:kg*Math.round(40+t*9),note:'En iyi hamle sayısı'},
+  {n:'🐦 Dalga Kuşu',g:fg,best:Math.round(8+t*9+R()*18)+' skor',pts:fg*Math.round(28+t*7),note:'En yüksek skor'},
+  {n:'🕵️ Kim Oynuyor?',g:kim,best:Math.round(40+t*8+R()*10)+'% isabet',pts:kim*Math.round(48+t*10),note:'Oyuncu tahmini'},
+  {n:'🔤 Kelime Avı',g:kel,best:Math.round(5+t*2+R()*5)+' kelime',pts:kel*Math.round(35+t*8),note:'Tur başına bulunan'},
+  {n:'🏃 Platform',g:pl,best:Math.min(30,Math.round(3+t*3+R()*5))+'. bölüm',pts:pl*Math.round(90+t*22),note:'Tamamlanan en son bölüm'}];
+ const grand=games.reduce((a,x)=>a+x.pts,0);return{b,wp,mp,tot3,games,grand,days:bwD(i,w,hw),hw,last:hw-bwk.last,join:20+Math.floor(R()*340),wr,streak,acc:Math.round(b.sk*100),avg}}
+window.closeBot=()=>{const d=document.getElementById('bp');if(d)d.remove()};
+window.openBot=i=>{const s=stats(i),b=s.b,L=LG[lg(b.k0)],wl=bList('w',0),ml=bList('m',0),wr=wl.findIndex(x=>x.i==i)+1,mr=ml.findIndex(x=>x.i==i)+1,mx=Math.max(1,...s.days),dn=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'],st=wst(wk());
+ const bars=s.days.map((v,k)=>`<div style="flex:1;text-align:center"><div style="height:70px;display:flex;align-items:flex-end"><div style="width:100%;background:#e8b84a;border-radius:4px 4px 0 0;height:${Math.round(v/mx*100)}%;min-height:2px"></div></div><div style="font-size:10px;color:#9fb6d0">${dn[new Date(st+k*864e5).getDay()]}</div><div style="font-size:10px">${fmt(v)}</div></div>`).join('');
+ const mg=Math.max(1,...s.games.map(x=>x.pts)),rows=s.games.map(x=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${x.n}</b><b>${fmt(x.pts)}</b></div><div style="height:6px;background:#1e3350;border-radius:3px;margin:4px 0"><div style="height:6px;border-radius:3px;background:#e8b84a;width:${Math.round(x.pts/mg*100)}%"></div></div><div style="font-size:12px;color:#9fb6d0">${fmt(x.g)} oyun · ${x.best} · ${x.note}</div></div>`).join('');
+ const bdg=[s.streak>=7?'🔥 Seri ustası':'',b.tr>=5?'👑 Efsane':'',s.wr>=60?'⚔️ Düello ustası':'',s.acc>=90?'🎯 Keskin nişancı':'',s.tot3>20000?'💰 Puan avcısı':'',s.join>200?'🧓 Eski oyuncu':''].filter(Boolean);
+ const card=(l,v)=>`<div style="background:#11243a;border:1px solid #2a4566;border-radius:12px;padding:10px;text-align:center"><div style="font-size:11px;color:#9fb6d0">${l}</div><div style="font-size:20px;font-weight:bold">${v}</div></div>`;
+ let d=document.getElementById('bp');if(!d){d=document.createElement('div');d.id='bp';d.style.cssText='position:fixed;inset:0;background:#07111c;color:#fff;z-index:9998;overflow:auto;padding:14px;font-family:-apple-system,sans-serif';document.body.append(d)}
+ d.innerHTML=`<div style="max-width:560px;margin:auto"><button onclick="closeBot()" style="background:#1e3350;color:#fff;border:1px solid #3b5573;border-radius:8px;padding:8px 14px">← Geri</button>
+ <div style="text-align:center;margin:14px 0"><div style="font-size:54px">${AV[b.av]}</div><h2 style="margin:6px 0">${esc(b.n)}</h2><div><span style="font-size:18px">🤖</span> <span style="color:${L[3]}">${L[1]} ${L[0]}</span> · ${TT[b.tr-1]}</div><div style="font-size:12px;color:#9fb6d0;margin-top:6px">${s.last<2?'🟢 Şu an aktif':s.last<48?'Son aktif: '+Math.round(s.last)+' saat önce':'Bu hafta pek oynamadı'} · ${s.join} gündür oyunda</div></div>
+ <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${card('Haftalık puan',fmt(s.wp))}${card('Haftalık sıra',wr+'.')}${card('Aylık puan',fmt(s.mp))}${card('Aylık sıra',mr+'.')}${card('Son 3 ay lig puanı',fmt(s.tot3))}${card('Tüm oyunlarda toplam',fmt(s.grand))}</div>
+ <h3 style="margin:18px 0 4px">⚔️ Düello</h3><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${card('Kazanma oranı','%'+s.wr)}${card('En iyi seri',s.streak)}${card('Doğruluk','%'+s.acc)}${card('Ort. cevap süresi',b.ts.toFixed(1)+' sn')}</div>
+ <h3 style="margin:18px 0 4px">📅 Bu haftanın günleri (puan)</h3><div style="display:flex;gap:4px;background:#11243a;border:1px solid #2a4566;border-radius:12px;padding:10px">${bars}</div>
+ <h3 style="margin:18px 0 0">🎮 Oyun bazlı puan ve istatistik</h3>${rows}
+ ${bdg.length?`<h3 style="margin:18px 0 6px">🏅 Rozetler</h3><div>${bdg.map(x=>`<span style="display:inline-block;background:#11243a;border:1px solid #2a4566;border-radius:10px;padding:5px 10px;margin:3px">${x}</span>`).join('')}</div>`:''}
+ <p style="font-size:12px;color:#9fb6d0;margin:20px 0 40px">🤖 Bu hesap bir bottur. İstatistikleri oyun içi simülasyonla üretilir; gerçek bir oyuncuya ait değildir.</p></div>`;d.scrollTop=0};
 })();
 </script>
 </body></html>
