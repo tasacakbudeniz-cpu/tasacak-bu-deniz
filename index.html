@@ -919,7 +919,7 @@ async function asub(){const b=$('#au_b');if(b.disabled)return;const nm=($('#au_n
   if(AM=='in'){if(!em||!pw)return amsg('E-posta ve şifre yaz');aset(await ap('signInWithPassword',{email:em,password:pw,returnSecureToken:true}));await alogin()}
   else if(AM=='up'){const e=uerr(nm||'');if(e)return amsg(e);if(!em||!pw)return amsg('E-posta ve şifre yaz');if(pw.length<6)return amsg(AERR.WEAK_PASSWORD);
    const f=await nfree(unk(nm));if(f===false)return amsg('Bu kullanıcı adı alınmış, başka bir ad dene');if(f===null)return amsg(AERR.NET);
-   aset(await ap('signUp',{email:em,password:pw,returnSecureToken:true}));
+   if(isGuest()){await nauth();aset(await ap('update',{idToken:NET.tk,email:em,password:pw,returnSecureToken:true}))}else aset(await ap('signUp',{email:em,password:pw,returnSecureToken:true}));
    if(!await nclaim(unk(nm))){aui('name','Bu ad az önce alındı, başka bir ad seç');return}afinish(nm)}
   else{const e=uerr(nm||'');if(e)return amsg(e);if(!await nclaim(unk(nm)))return amsg('Bu kullanıcı adı alınmış, başka bir ad dene');afinish(nm)}
  }catch(e){amsg(aerr(e))}finally{const b2=$('#au_b');if(b2)b2.disabled=false}}
@@ -1332,6 +1332,43 @@ let lastK=null;const _d=draw;draw=function(){const r=_d.apply(this,arguments);co
 if(typeof tab!='undefined'&&tab=='home'&&!sub)setTimeout(draw,50);
 // açılış animasyonu
 setTimeout(()=>{const s=document.getElementById('spl');if(s){s.style.opacity=0;setTimeout(()=>s.remove(),600)}},2300);
+})();
+</script><script>// giris.js — karşılama/misafir girişi ve puanlama hatırlatıcısı
+(function(){
+const hasRt=()=>{try{return!!JSON.parse(localStorage.tbdfb||'{}').rt}catch(e){return false}};
+window.isGuest=()=>{try{const a=JSON.parse(localStorage.tbdfb||'{}');return!!a.rt&&!a.em}catch(e){return false}};
+const done=()=>{const o=document.getElementById('au');if(o)o.remove();if(!S.ob){document.body.classList.add('ing');$('#v').innerHTML=pform(1)}else draw()};
+window.aguest=async function(q){try{const t=await ap('signUp',{returnSecureToken:true});aset(t);localStorage.tbdfb=JSON.stringify({rt:t.refreshToken,em:0});try{localStorage.tbdguest=1}catch(e){}S.uid=NET.uid;sv();if(!q)aend();return 1}catch(e){try{localStorage.tbdguest=1}catch(x){}if(!q){done();toast(e.code=='OPERATION_NOT_ALLOWED'?'Misafir girişi Firebase’de kapalı':'Çevrimdışı misafir olarak devam ediyorsun')}}return 0};
+window.awelcome=function(){let o=document.getElementById('au');if(!o){o=document.createElement('div');o.id='au';document.body.appendChild(o)}
+ o.style.cssText='position:fixed;inset:0;z-index:999;overflow:auto;background:linear-gradient(160deg,#0d4a85,#06182e 55%,#030b15);color:#fff;padding:24px 20px';
+ const bub=[...Array(7)].map((_,i)=>`<i style="position:absolute;bottom:-30px;left:${8+i*14}%;width:${10+i*4}px;height:${10+i*4}px;border-radius:50%;background:#ffffff14;animation:wb ${7+i}s linear ${i*.9}s infinite"></i>`).join('');
+ o.innerHTML=`<style>@keyframes wb{to{transform:translateY(-110vh);opacity:0}}@keyframes wf{50%{transform:translateY(-12px) rotate(5deg)}}@keyframes wi{from{opacity:0;transform:translateY(20px)}}</style><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">${bub}</div>
+<div style="position:relative;max-width:420px;margin:0 auto;min-height:92vh;display:flex;flex-direction:column;justify-content:center">
+<div style="text-align:center"><div style="font-size:84px;animation:wf 3s ease-in-out infinite">🌊</div><h1 style="margin:8px 0 2px;font-size:30px;animation:wi .7s both">Taşacak Bu Deniz</h1><div style="opacity:.75;animation:wi .7s .15s both">Hayran uygulaması</div></div>
+<div style="display:flex;justify-content:center;gap:18px;margin:22px 0;font-size:13px;opacity:.9;animation:wi .7s .3s both"><span>🎮<br>Oyunlar</span><span>🏆<br>Sıralama</span><span>📺<br>Dizi</span><span>🐟<br>Ödüller</span></div>
+<button class="b" style="font-size:17px;padding:15px;animation:wi .7s .4s both" onclick="aguest()">🚀 Misafir olarak başla</button>
+<button class="g" style="margin-top:10px;animation:wi .7s .5s both" onclick="aui('in')">Giriş yap</button>
+<button class="g" style="margin-top:8px;animation:wi .7s .6s both" onclick="aui('up')">Hesap oluştur</button>
+<div style="text-align:center;font-size:12px;opacity:.6;margin-top:16px">Misafir olarak da oynayıp sıralamaya girebilirsin. Hesabı sonra oluşturabilirsin.<br>Resmi olmayan hayran uygulamasıdır.</div></div>`};
+// aui'ye geri düğmesi: ekran zaten var, sadece başlığın üstüne ekleniyor
+const _aui=window.aui;window.aui=function(){_aui.apply(this,arguments);const o=document.getElementById('au');if(o&&AM!='name'&&!o.querySelector('#abk')){const d=o.firstElementChild;d.insertAdjacentHTML('afterbegin','<div id="abk" onclick="awelcome()" style="cursor:pointer;opacity:.8;padding:4px 0">← Geri</div>')}};
+// misafirden hesaba: aynı kullanıcıyı koru
+const _ap=window.ap;
+// Hesabım (misafir)
+const _acc=acc;acc=function(){if(!isGuest())return _acc();return bk()+`<h2>🔐 Hesabım</h2><div class="c"><b>👤 Misafir hesabı</b><div class="s" style="margin-top:6px">Verilerini ve sıralamadaki yerini korumak için hesap oluştur. Puanların kaybolmaz.</div></div><button class="b" onclick="aui('up')">✨ Hesap oluştur</button><button class="g" onclick="try{localStorage.removeItem('tbdguest')}catch(e){}aout()">🚪 Çıkış yap</button>`};SUBS.acc=acc;
+// başlangıç
+if(!hasRt()){if(localStorage.tbdguest)setTimeout(()=>aguest(1),3000);else awelcome()}
+// ---- puanlama hatırlatıcı ----
+const MS=['⭐ Uygulamayı beğendiysen Play’de puanla!','💙 Bize 5 yıldız vererek destek olur musun?','🌊 Bir yıldız bile bize çok destek olur!'];let mi=0,next=Date.now()+6e4,shown=0;
+window.rbHide=()=>{const e=document.getElementById('rb');if(e)e.remove()};
+window.rbGo=()=>{S.rtd=1;sv();rbHide();openLink('https://play.google.com/store/apps/details?id=com.tasacakbudeniz.fan&pcampaignid=web_share')};
+window.rbLater=()=>{rbHide();next=Date.now()+6e5};
+function rb(){if(S.rtd||Date.now()<next||document.getElementById('rb')||document.getElementById('au')||document.getElementById('spl')||document.getElementById('bp'))return;
+ if((typeof G!='undefined'&&G&&!G.fin)||(typeof ADS!='undefined'&&(ADS.busy||ADS.ib)))return;
+ const d=document.createElement('div');d.id='rb';d.style.cssText='position:fixed;left:12px;right:12px;bottom:86px;z-index:900;background:linear-gradient(120deg,#d9a21b,#8a5a0a);color:#fff;border-radius:16px;padding:12px;box-shadow:0 8px 28px #000a;animation:hpop .4s both';
+ d.innerHTML=`<div style="font-weight:700;font-size:14px">${MS[mi++%MS.length]}</div><div style="display:flex;gap:8px;margin-top:10px"><button onclick="rbGo()" style="flex:1;border:0;border-radius:10px;padding:10px;background:#fff;color:#7a4d00;font-weight:700">⭐ Puanla</button><button onclick="rbLater()" style="border:0;border-radius:10px;padding:10px 14px;background:#0004;color:#fff">Sonra</button></div>`;
+ document.body.appendChild(d);next=Date.now()+6e4;setTimeout(()=>{if(document.getElementById('rb'))rbHide()},9000)}
+setInterval(rb,4000);
 })();
 </script>
 </body></html>
