@@ -17,6 +17,7 @@ workflows:
           cp icon-1024.png assets/icon-foreground.png
       - name: Capacitor kurulumu
         script: |
+          set -e
           cat > capacitor.config.json <<'EOF2'
           {
             "appId": "com.tasacakbudeniz.fan",
@@ -26,6 +27,7 @@ workflows:
           EOF2
           node -v
           npm install --legacy-peer-deps
+          npm ls @capacitor/core @capacitor/android @capacitor-community/admob || true
           npx cap add android
           npx capacitor-assets generate --android --iconBackgroundColor '#04162a' --iconBackgroundColorDark '#04162a'
           npx cap sync android
