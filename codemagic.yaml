@@ -29,6 +29,8 @@ workflows:
           npm install --legacy-peer-deps
           npm ls @capacitor/core @capacitor/android @capacitor-community/admob || true
           npx cap add android
+          sed -i.bak 's/minSdkVersion = 2[0-9]/minSdkVersion = 24/' android/variables.gradle
+          grep minSdkVersion android/variables.gradle
           npx capacitor-assets generate --android --iconBackgroundColor '#04162a' --iconBackgroundColorDark '#04162a'
           npx cap sync android
           export ADM="${ADMOB_APP_ID:-ca-app-pub-8968138514994203~3654055881}"
