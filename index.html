@@ -1420,6 +1420,10 @@ function mcards(){const a=lst('trl').filter(o=>yid(o.yt)).length,b=lst('photos')
 const h0=window.home2||home2;
 const h1=function(){let h=h0.apply(this,arguments);const lv=lcard();const m=mcards().slice(lv.length);const q=lv.replace(/\$/g,'$$$$');if(lv){const h2=h.replace(/(<div class="chip">[^<]*<\/div><\/div>)/,'$1'+q);h=h2!==h?h2:lv+h}if(!m)return h;const k=h.indexOf('<div class="c"',h.indexOf('BÖLÜMLER')>0?0:0);return k<0?h+m:h.slice(0,k)+m+h.slice(k)};
 home2=h1;
+// CFG'yi yenile: her 90 sn ve panelden kaydedince
+async function cfgRef(){try{const r=await fetch(FB+'/cfg/main');if(!r.ok)return;const d=await r.json();const c=JSON.parse(d.fields.data.stringValue);window.CFG=c;if(tab=='home'&&!sub&&!document.getElementById('adm'))draw()}catch(e){}}
+setInterval(cfgRef,90000);
+if(window.adSave){const as0=window.adSave;window.adSave=async function(){const r=await as0.apply(this,arguments);setTimeout(cfgRef,1500);return r}}
 // bildirim (yalnızca derlemede google-services.json varsa)
 setTimeout(async()=>{try{const P=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&window.__PUSH&&Capacitor.Plugins.PushNotifications;if(!P)return;P.addListener('registrationError',()=>{});P.addListener('pushNotificationReceived',n=>{try{toast('🔔 '+(n.title||'')+' '+(n.body||''))}catch(e){}});const r=await P.requestPermissions();if(r&&r.receive=='granted')await P.register()}catch(e){}},25000);
 // CFG gelince anasayfayı tazele
