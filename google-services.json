@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "780373781289",
+    "project_id": "tasacak-bu-deniz",
+    "storage_bucket": "tasacak-bu-deniz.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:780373781289:android:979b50e21cadf782a1e538",
+        "android_client_info": {
+          "package_name": "com.tasacakbudeniz.fan"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "780373781289-405vvi9g9tm9sbnfus6lglpn8dfc8en0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAr6rwBzmYRg9MdNUK-Kp_Nov-R18iVsRw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "780373781289-405vvi9g9tm9sbnfus6lglpn8dfc8en0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
