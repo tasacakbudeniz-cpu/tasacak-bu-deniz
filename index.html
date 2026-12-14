@@ -1208,6 +1208,7 @@ document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest
 const CATS=[
  {k:'dash',l:'📊 Özet'},
  {k:'cards',l:'🃏 Kartlar',f:[['t','Başlık'],['img','Resim (link ya da galeri)'],['l','Açılacak link']],pic:1},
+ {k:'live',l:'🔴 Canlı yayın',f:[['t','Başlık'],['yt','YouTube canlı yayın linki']]},
  {k:'trl',l:'🎬 Fragmanlar',f:[['t','Ad'],['yt','YouTube linki']]},
  {k:'photos',l:'📸 Fotoğraflar',f:[['t','Açıklama'],['img','Resim (link ya da galeri)']],pic:1},
  {k:'lig',l:'🏆 Lig düzeltme',f:[['nm','Kullanıcı adı'],['d','Düzeltme puanı (+/-)'],['n','Not']]},
@@ -1232,7 +1233,7 @@ async function imgSet(id,d){await nauth();const r=await fetch(FB+'/imgs/'+id,{me
 async function imgGet(id){if(IC[id])return IC[id];try{const r=await fetch(FB+'/imgs/'+id);const j=await r.json();IC[id]=j.fields.d.stringValue;return IC[id]}catch(e){return ''}}
 async function nameUid(nm){const k=String(nm||'').trim().toLowerCase();const r=await fetch(FB+'/names/'+k);if(!r.ok)throw new Error('Kullanıcı bulunamadı: '+k);const j=await r.json();return j.fields.u.stringValue}
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.72))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
-function norm(c){c=c||{};return {cards:c.cards||[],trl:c.trl||[],photos:c.photos||[],lig:c.lig||[],duyuru:c.duyuru||[],bakim:c.bakim||{on:false,msg:''},note:c.note||''}}
+function norm(c){c=c||{};return {cards:c.cards||[],live:c.live||[],trl:c.trl||[],photos:c.photos||[],lig:c.lig||[],duyuru:c.duyuru||[],bakim:c.bakim||{on:false,msg:''},note:c.note||''}}
 const cat=k=>CATS.find(c=>c.k==k);
 async function adOpen(){TAB='dash';Q='';DIRTY=0;D=norm({});draw();msg('Yükleniyor...');try{await nauth();D=norm(await docGet('main'));draw()}catch(e){draw();msg('İnternet bağlantısı yok ya da sunucuya ulaşılamadı. Uçak modunu kapatıp tekrar dene.')}}
 function nav(){return `<div class="adN">${CATS.map(c=>`<button style="${c.k==TAB?BTG:BT}" onclick="adTab('${c.k}')">${c.l}</button>`).join('')}</div>`}
@@ -1263,7 +1264,7 @@ window.adAdd=k=>{const c=cat(k);const o={};c.f.forEach(([f])=>o[f]='');D[k].push
 window.adPick=async(k,i,inp)=>{const f=inp.files&&inp.files[0];if(!f)return;msg('Fotoğraf hazırlanıyor...');try{const d=await shrink(f);if(d.length>950000)throw new Error('Fotoğraf hâlâ çok büyük, başka bir fotoğraf dene');const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);await imgSet(id,d);IC[id]=d;D[k][i].img='db:'+id;dirty();draw();msg('✅ Fotoğraf eklendi, Kaydet’i unutma')}catch(e){msg('Hata: '+e.message)}};
 window.adSave=async()=>{const clean=a=>a.filter(o=>Object.values(o).some(v=>String(v).trim()));
  msg('Kaydediliyor...');try{const lig=[];for(const o of clean(D.lig)){const uid=await nameUid(o.nm);lig.push({uid,nm:String(o.nm).trim().toLowerCase(),d:Number(o.d)||0,n:o.n||''})}
- const c={cards:clean(D.cards),trl:clean(D.trl),photos:clean(D.photos),lig,duyuru:clean(D.duyuru),bakim:{on:!!D.bakim.on,msg:D.bakim.msg||''},note:D.note||''};
+ const c={cards:clean(D.cards),live:clean(D.live),trl:clean(D.trl),photos:clean(D.photos),lig,duyuru:clean(D.duyuru),bakim:{on:!!D.bakim.on,msg:D.bakim.msg||''},note:D.note||''};
  const prev=await docGet('main');await docSet('prev',prev);await docSet('main',c);D=c;DIRTY=0;toast('✅ Yayınlandı');draw()}catch(e){msg('Kaydedilmedi: '+e.message)}};
 window.adUndo=async()=>{msg('Geri alınıyor...');try{const p=await docGet('prev');if(!p||!Object.keys(p).length){msg('Geri alınacak kayıt yok');return}const cur=await docGet('main');await docSet('prev',cur);await docSet('main',p);D=norm(p);DIRTY=0;draw();toast('↩ Önceki hal geri yüklendi')}catch(e){msg('Hata: '+e.message)}};
 window.adOpen=adOpen;
@@ -1375,7 +1376,8 @@ setInterval(rb,4000);
 (function(){const _s=window.adSave;window.adSave=async function(){try{await nauth()}catch(e){}
  if(!NET.uid||!NET.tk){const m=document.getElementById('admsg');if(m)m.textContent='Önce giriş yap, sonra tekrar Kaydet';aui('in');const o=document.getElementById('au');if(o)o.style.zIndex=100000;return}
  return _s.apply(this,arguments)}})();
-</script><script>// medya.js — fragman akışı + fotoğraf galerisi
+</script><script src="pushflag.js" onerror="0"></script>
+<script>// medya.js — fragman akışı + fotoğraf galerisi
 (function(){
 const IMC={};
 async function gi(v){v=String(v||'');if(!v.startsWith('db:'))return v;const id=v.slice(3);if(IMC[id])return IMC[id];try{const r=await fetch(FB+'/imgs/'+id);const j=await r.json();return IMC[id]=j.fields.d.stringValue}catch(e){return ''}}
@@ -1409,12 +1411,17 @@ window.fotOpen=i=>{const L=lst('photos').filter(o=>o.img);const d=document.creat
 SUBS.trl=trl2;SUBS.fotg=fotg;SM.fotg='dz';window.trl=trl2;
 // anasayfa kartları
 const ex0=window.extra;
-function mcards(){const a=lst('trl').filter(o=>yid(o.yt)).length,b=lst('photos').filter(o=>o.img).length;if(!a&&!b)return'';
+function lcard(){const L=lst('live').filter(o=>yid(o.yt))[0];if(!L)return'';return`<div class="c" onclick="go('live')" style="cursor:pointer;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#7a0b14,#c4161f);border:0"><div class="lvd" style="width:14px;height:14px;border-radius:50%;background:#fff;flex:none"></div><div style="flex:1"><b style="color:#fff">🔴 CANLI YAYIN</b><div class="s" style="color:#ffe">${esc(L.t||'Şimdi canlı, izlemek için dokun')}</div></div><div style="color:#fff;font-size:26px">▶</div></div><style>@keyframes lvp{0%,100%{opacity:1}50%{opacity:.25}}.lvd{animation:lvp 1.2s infinite}</style>`}
+function live(){const L=lst('live').filter(o=>yid(o.yt))[0];let h=bk()+'<h2>🔴 Canlı Yayın</h2>';if(!window.CFG){h+='<div class="s">Yükleniyor…</div>';wait('live');return h}if(!L)return h+'<div class="c">Şu an canlı yayın yok. Yayın başlayınca anasayfada kırmızı kart çıkar.</div>';const id=yid(L.yt);return h+`<div style="position:relative;padding-top:56.25%;background:#000;border-radius:14px;overflow:hidden"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="c" style="margin-top:10px"><b>${esc(L.t)}</b></div><button class="b" onclick="openLink('https://www.youtube.com/watch?v=${id}')">YouTube'da aç</button><div class="s" style="margin-top:8px">Video açılmazsa yukarıdaki düğmeyle YouTube'da izle.</div>`}
+SUBS.live=live;SM.live='dz';
+function mcards(){const a=lst('trl').filter(o=>yid(o.yt)).length,b=lst('photos').filter(o=>o.img).length;const lv=lcard();if(!a&&!b)return lv;
  const c=(e,t,s,g)=>`<div class="c" style="flex:1;text-align:center;cursor:pointer" onclick="go('${g}')"><div style="font-size:30px">${e}</div><b>${t}</b><div class="s">${s}</div></div>`;
- return'<div class="r" style="gap:10px;margin:10px 0">'+(a?c('🎬','Fragmanlar',a+' video','trl'):'')+(b?c('📸','Fotoğraflar',b+' fotoğraf','fotg'):'')+'</div>'}
+ return lv+'<div class="r" style="gap:10px;margin:10px 0">'+(a?c('🎬','Fragmanlar',a+' video','trl'):'')+(b?c('📸','Fotoğraflar',b+' fotoğraf','fotg'):'')+'</div>'}
 const h0=window.home2||home2;
-const h1=function(){let h=h0.apply(this,arguments);const m=mcards();if(!m)return h;const k=h.indexOf('<div class="c"');return k<0?h+m:h.slice(0,k)+m+h.slice(k)};
+const h1=function(){let h=h0.apply(this,arguments);const lv=lcard();const m=mcards().slice(lv.length);const q=lv.replace(/\$/g,'$$$$');if(lv){const h2=h.replace(/(<div class="chip">[^<]*<\/div><\/div>)/,'$1'+q);h=h2!==h?h2:lv+h}if(!m)return h;const k=h.indexOf('<div class="c"',h.indexOf('BÖLÜMLER')>0?0:0);return k<0?h+m:h.slice(0,k)+m+h.slice(k)};
 home2=h1;
+// bildirim (yalnızca derlemede google-services.json varsa)
+setTimeout(async()=>{try{const P=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&window.__PUSH&&Capacitor.Plugins.PushNotifications;if(!P)return;P.addListener('registrationError',()=>{});P.addListener('pushNotificationReceived',n=>{try{toast('🔔 '+(n.title||'')+' '+(n.body||''))}catch(e){}});const r=await P.requestPermissions();if(r&&r.receive=='granted')await P.register()}catch(e){}},25000);
 // CFG gelince anasayfayı tazele
 let n=0;const t=setInterval(()=>{n++;if(window.CFG||n>15){clearInterval(t);if(window.CFG&&tab=='home'&&!sub)draw()}},1000);
 })();
