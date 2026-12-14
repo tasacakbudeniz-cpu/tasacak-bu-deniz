@@ -1375,4 +1375,48 @@ setInterval(rb,4000);
 (function(){const _s=window.adSave;window.adSave=async function(){try{await nauth()}catch(e){}
  if(!NET.uid||!NET.tk){const m=document.getElementById('admsg');if(m)m.textContent='Önce giriş yap, sonra tekrar Kaydet';aui('in');const o=document.getElementById('au');if(o)o.style.zIndex=100000;return}
  return _s.apply(this,arguments)}})();
-</script></body></html>
+</script><script>// medya.js — fragman akışı + fotoğraf galerisi
+(function(){
+const IMC={};
+async function gi(v){v=String(v||'');if(!v.startsWith('db:'))return v;const id=v.slice(3);if(IMC[id])return IMC[id];try{const r=await fetch(FB+'/imgs/'+id);const j=await r.json();return IMC[id]=j.fields.d.stringValue}catch(e){return ''}}
+const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function yid(u){u=String(u||'').trim();const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:'')}
+function lst(k){const c=window.CFG;return c&&Array.isArray(c[k])?c[k]:[]}
+function wait(pg){let n=0;const t=setInterval(()=>{n++;if(window.CFG||n>12){clearInterval(t);if(window.CFG&&tab=='more'&&sub==pg)draw()}},1000)}
+function hyd(){setTimeout(()=>{document.querySelectorAll('[data-m]').forEach(async im=>{const s=await gi(im.getAttribute('data-m'));if(s)im.src=s})},30)}
+const trl0=window.trl||trl;
+function trl2(){
+ const L=lst('trl').map(o=>({t:o.t,id:yid(o.yt)})).filter(o=>o.id);
+ let h=bk()+'<h2>🎬 Fragmanlar</h2>';
+ if(!window.CFG){h+='<div class="s">Yükleniyor…</div>';wait('trl')}
+ else if(!L.length)h+='<div class="s">Henüz fragman eklenmedi. Aşağıdan YouTube\'da arayabilirsin.</div>';
+ else{h+='<div class="s">Yukarı-aşağı kaydır ▲▼</div><div id="vf" style="height:68vh;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:16px;-webkit-overflow-scrolling:touch">'
+ +L.map((o,i)=>`<div style="height:68vh;scroll-snap-align:start;scroll-snap-stop:always;padding:4px 0;box-sizing:border-box"><div style="height:100%;border-radius:16px;background:#111;display:flex;flex-direction:column;overflow:hidden"><div id="vp${i}" style="flex:1;position:relative;background:#000 url(https://img.youtube.com/vi/${o.id}/hqdefault.jpg) center/cover" onclick="trlPlay(${i},'${o.id}')"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center">▶</div></div></div><div style="padding:10px 12px;color:#fff"><b>${esc(o.t)}</b><div style="display:flex;gap:8px;margin-top:8px"><button class="b" style="flex:1;padding:10px" onclick="openLink('https://www.youtube.com/watch?v=${o.id}')">YouTube'da aç</button></div></div></div></div>`).join('')+'</div>';}
+ return h+trl0().replace(/^[\s\S]*?<\/div>\s*(?=<button)/,'<div class="s" style="margin-top:14px">YouTube\'da ara</div>');
+}
+window.trlPlay=(i,id)=>{const e=document.getElementById('vp'+i);if(!e)return;e.onclick=null;e.style.background='#000';e.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`};
+function fotg(){
+ const L=lst('photos').filter(o=>o.img);
+ let h=bk()+'<h2>📸 Fotoğraflar</h2>';
+ if(!window.CFG){h+='<div class="s">Yükleniyor…</div>';wait('fotg')}
+ else if(!L.length)h+='<div class="s">Henüz fotoğraf eklenmedi.</div>';
+ else h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+L.map((o,i)=>`<div onclick="fotOpen(${i})" style="border-radius:14px;overflow:hidden;background:#222;aspect-ratio:3/4;position:relative"><img data-m="${esc(o.img)}" style="width:100%;height:100%;object-fit:cover;display:block"><div style="position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:12px">${esc(o.t)}</div></div>`).join('')+'</div>';
+ hyd();return h;
+}
+window.fotOpen=i=>{const L=lst('photos').filter(o=>o.img);const d=document.createElement('div');d.id='fov';d.style.cssText='position:fixed;inset:0;z-index:99990;background:#000;display:flex;flex-direction:column';
+ d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#fff"><span id="fct">${i+1}/${L.length}</span><button onclick="document.getElementById('fov').remove()" style="background:none;border:0;color:#fff;font-size:28px">✕</button></div><div id="fsc" style="flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch">${L.map(o=>`<div style="flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff"><img data-m="${esc(o.img)}" style="max-width:100%;max-height:78vh;object-fit:contain"><div style="padding:10px;text-align:center">${esc(o.t)}</div></div>`).join('')}</div>`;
+ document.body.appendChild(d);hyd();const sc=d.querySelector('#fsc');sc.scrollLeft=i*sc.clientWidth;sc.onscroll=()=>{document.getElementById('fct').textContent=(Math.round(sc.scrollLeft/sc.clientWidth)+1)+'/'+L.length}};
+SUBS.trl=trl2;SUBS.fotg=fotg;SM.fotg='dz';window.trl=trl2;
+// anasayfa kartları
+const ex0=window.extra;
+function mcards(){const a=lst('trl').filter(o=>yid(o.yt)).length,b=lst('photos').filter(o=>o.img).length;if(!a&&!b)return'';
+ const c=(e,t,s,g)=>`<div class="c" style="flex:1;text-align:center;cursor:pointer" onclick="go('${g}')"><div style="font-size:30px">${e}</div><b>${t}</b><div class="s">${s}</div></div>`;
+ return'<div class="r" style="gap:10px;margin:10px 0">'+(a?c('🎬','Fragmanlar',a+' video','trl'):'')+(b?c('📸','Fotoğraflar',b+' fotoğraf','fotg'):'')+'</div>'}
+const h0=window.home2||home2;
+const h1=function(){let h=h0.apply(this,arguments);const m=mcards();if(!m)return h;const k=h.indexOf('<div class="c"');return k<0?h+m:h.slice(0,k)+m+h.slice(k)};
+home2=h1;
+// CFG gelince anasayfayı tazele
+let n=0;const t=setInterval(()=>{n++;if(window.CFG||n>15){clearInterval(t);if(window.CFG&&tab=='home'&&!sub)draw()}},1000);
+})();
+</script>
+</body></html>
