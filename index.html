@@ -546,7 +546,7 @@ setTimeout(adInit,3000);
 // Geçiş reklamı: oyun bitince, her 3 oyunda 1 kez, en az 3 dk arayla, ilk 5 dk'da yok
 ADS.int='ca-app-pub-8968138514994203/4876793163';ADS.t0=Date.now();ADS.last=0;ADS.n=0;
 function iPre(){const A=adNat();if(!A)return;A.prepareInterstitial({adId:ADS.int,isTesting:ADS.test}).then(()=>{ADS.ip=1}).catch(()=>{ADS.ip=0})}
-async function adInter(){const A=adNat();if(!A||ADS.busy||ADS.ib)return;if(Date.now()-ADS.t0<6e4||Date.now()-ADS.last<3e4)return;if(typeof G!='undefined'&&G&&!G.fin)return;try{await adInit();if(!ADS.ip){iPre();return}ADS.ip=0;ADS.last=Date.now();ADS.ib=1;await A.showInterstitial()}catch(e){}ADS.ib=0;setTimeout(iPre,1500)}
+async function adInter(){const A=adNat();if(!A||ADS.busy||ADS.ib)return;if(Date.now()-ADS.t0<6e4||Date.now()-ADS.last<3e4)return;if(typeof G!='undefined'&&G&&!G.fin&&!G.q)return;try{await adInit();if(!ADS.ip){iPre();return}ADS.ip=0;ADS.last=Date.now();ADS.ib=1;await A.showInterstitial()}catch(e){}ADS.ib=0;setTimeout(iPre,1500)}
 setTimeout(()=>{try{adInit().then(iPre)}catch(e){}},8000);
 const _enA=end;end=function(){const r=_enA.apply(this,arguments);setTimeout(adInter,1500);return r};
 
