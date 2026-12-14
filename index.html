@@ -1371,4 +1371,8 @@ function rb(){if(S.rtd||Date.now()<next||document.getElementById('rb')||document
 setInterval(rb,4000);
 })();
 </script>
-</body></html>
+<script>// admgiris.js — panelde oturum yoksa giriş ekranını panelin üstünde aç (düzenlemeler kaybolmaz)
+(function(){const _s=window.adSave;window.adSave=async function(){try{await nauth()}catch(e){}
+ if(!NET.uid||!NET.tk){const m=document.getElementById('admsg');if(m)m.textContent='Önce giriş yap, sonra tekrar Kaydet';aui('in');const o=document.getElementById('au');if(o)o.style.zIndex=100000;return}
+ return _s.apply(this,arguments)}})();
+</script></body></html>
