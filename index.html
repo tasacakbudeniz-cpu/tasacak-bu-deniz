@@ -1342,7 +1342,7 @@ setTimeout(()=>{const s=document.getElementById('spl');if(s){s.style.opacity=0;s
 const hasRt=()=>{try{return!!JSON.parse(localStorage.tbdfb||'{}').rt}catch(e){return false}};
 window.isGuest=()=>{try{const a=JSON.parse(localStorage.tbdfb||'{}');return!!a.rt&&!a.em}catch(e){return false}};
 const done=()=>{const o=document.getElementById('au');if(o)o.remove();if(!S.ob){document.body.classList.add('ing');$('#v').innerHTML=pform(1)}else draw()};
-window.aguest=async function(q){try{const t=await ap('signUp',{returnSecureToken:true});aset(t);localStorage.tbdfb=JSON.stringify({rt:t.refreshToken,em:0});try{localStorage.tbdguest=1}catch(e){}S.uid=NET.uid;sv();if(!q)aend();return 1}catch(e){try{localStorage.tbdguest=1}catch(x){}if(!q){done();toast(e.code=='OPERATION_NOT_ALLOWED'?'Misafir girişi Firebase’de kapalı':'Çevrimdışı misafir olarak devam ediyorsun')}}return 0};
+window.aguest=async function(q){try{const t=await ap('signUp',{returnSecureToken:true});aset(t);localStorage.tbdfb=JSON.stringify({rt:t.refreshToken,em:0});try{localStorage.tbdguest=1}catch(e){}S.uid=NET.uid;sv();if(!q)aend();return 1}catch(e){window.__guestErr=String(e.code||e.message||e).slice(0,60);try{localStorage.tbdguest=1}catch(x){}if(!q){done();toast(e.code=='OPERATION_NOT_ALLOWED'?'Misafir girişi Firebase’de kapalı':'Çevrimdışı misafir olarak devam ediyorsun')}}return 0};
 window.awelcome=function(){let o=document.getElementById('au');if(!o){o=document.createElement('div');o.id='au';document.body.appendChild(o)}
  o.style.cssText='position:fixed;inset:0;z-index:999;overflow:auto;background:linear-gradient(160deg,#0d4a85,#06182e 55%,#030b15);color:#fff;padding:24px 20px';
  const bub=[...Array(7)].map((_,i)=>`<i style="position:absolute;bottom:-30px;left:${8+i*14}%;width:${10+i*4}px;height:${10+i*4}px;border-radius:50%;background:#ffffff14;animation:wb ${7+i}s linear ${i*.9}s infinite"></i>`).join('');
@@ -1361,7 +1361,7 @@ const _ap=window.ap;
 // Hesabım (misafir)
 const _acc=acc;acc=function(){if(!isGuest())return _acc();return bk()+`<h2>🔐 Hesabım</h2><div class="c"><b>👤 Misafir hesabı</b><div class="s" style="margin-top:6px">Verilerini ve sıralamadaki yerini korumak için hesap oluştur. Puanların kaybolmaz.</div></div><button class="b" onclick="aui('up')">✨ Hesap oluştur</button><button class="g" onclick="try{localStorage.removeItem('tbdguest')}catch(e){}aout()">🚪 Çıkış yap</button>`};SUBS.acc=acc;
 // başlangıç
-if(!hasRt()){if(localStorage.tbdguest)setTimeout(()=>aguest(1),3000);else awelcome()}
+if(!hasRt()){if(!localStorage.tbdguest)awelcome();let gn=0;const gt=setInterval(async()=>{if(hasRt()||++gn>12){clearInterval(gt);return}await aguest(1)},5000);setTimeout(()=>aguest(1),1500)}
 // ---- puanlama hatırlatıcı ----
 const MS=['⭐ Uygulamayı beğendiysen Play’de puanla!','💙 Bize 5 yıldız vererek destek olur musun?','🌊 Bir yıldız bile bize çok destek olur!'];let mi=0,next=Date.now()+6e4,shown=0;
 window.rbHide=()=>{const e=document.getElementById('rb');if(e)e.remove()};
@@ -1428,7 +1428,7 @@ home2=h1;
 // veri okunamadıysa panelden kaydetme (boş panelin buluttaki veriyi silmesini önler)
 if(window.adSave){const as1=window.adSave;window.adSave=async function(){if(window.__admFail){const m=document.getElementById('admsg');if(m)m.textContent='Veri yüklenemedi, kaydedilmedi. Paneli kapatıp yeniden aç.';return}return as1.apply(this,arguments)}}
 // CFG'yi yenile: her 90 sn ve panelden kaydedince
-async function cfgRef(){try{let d,er='';try{const r=await fetch(FB+'/cfg/main');if(r.ok)d=await r.json();else er='okuma '+r.status}catch(e){er='ağ '+String(e&&e.message||e).slice(0,40)}if(!d){try{d=await nf(FB+'/cfg/main')}catch(e){window.__cfgErr=er+' | giriş '+String(e&&(e.code||e.message)||e).slice(0,60);if(!window.CFG&&tab=='more'&&['live','trl','fotg'].includes(sub))draw();return}}window.__cfgErr='';const c=JSON.parse(d.fields.data.stringValue);window.CFG=c;if(!document.getElementById('adm')&&!document.getElementById('bp')&&(tab=='home'||tab=='dz'||(tab=='more'&&sub)))draw()}catch(e){}}
+async function cfgRef(){try{let d,er='';try{const r=await fetch(FB+'/cfg/main');if(r.ok)d=await r.json();else er='okuma '+r.status}catch(e){er='ağ '+String(e&&e.message||e).slice(0,40)}if(!d){try{d=await nf(FB+'/cfg/main')}catch(e){window.__cfgErr=er+' | giriş '+String(e&&(e.code||e.message)||e).slice(0,60)+' | misafir '+(window.__guestErr||'yok');if(!window.CFG&&tab=='more'&&['live','trl','fotg'].includes(sub))draw();return}}window.__cfgErr='';const c=JSON.parse(d.fields.data.stringValue);window.CFG=c;if(!document.getElementById('adm')&&!document.getElementById('bp')&&(tab=='home'||tab=='dz'||(tab=='more'&&sub)))draw()}catch(e){}}
 setInterval(cfgRef,90000);window.cfgRef=cfgRef;
 setInterval(()=>{if(!window.CFG)cfgRef()},8000);
 if(window.adSave){const as0=window.adSave;window.adSave=async function(){const r=await as0.apply(this,arguments);setTimeout(cfgRef,1500);return r}}
