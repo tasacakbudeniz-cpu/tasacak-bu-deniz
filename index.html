@@ -1230,7 +1230,7 @@ window.adClose=()=>{const d=document.getElementById('adm');if(d)d.remove()};
 function msg(t){const s=document.getElementById('admsg');if(s)s.textContent=t;return t}
 function adLogin(){const d=open();d.innerHTML=`<div style="padding:30px;max-width:420px;margin:auto;width:100%"><h2>🔐 Yönetici girişi</h2><input id="adp" type="password" placeholder="Şifre" style="${IS}" onkeydown="if(event.key=='Enter')adGo()"><br><br><button style="${BTG}" onclick="adGo()">Giriş</button> <button style="${BT}" onclick="adClose()">Kapat</button><div id="admsg" style="color:#ff8a8a;margin-top:10px;font-size:14px"></div></div>`;setTimeout(()=>{const p=document.getElementById("adp");if(p)p.focus()},300)}
 window.adGo=()=>{const v=(document.getElementById("adp")||{}).value||"";if(v.trim()===PW){msg("Giriş yapılıyor...");adOpen()}else msg("Yanlış şifre, tekrar dene")};
-async function docGet(n){const r=await fetch(FB+'/cfg/'+n);if(r.status==404)return {};if(!r.ok)throw new Error('Buluttan okunamadı ('+r.status+')');const d=await r.json();return JSON.parse(d.fields.data.stringValue)}
+async function docGet(n){try{await nauth()}catch(e){}const r=await fetch(FB+'/cfg/'+n,{headers:NET.tk?{Authorization:'Bearer '+NET.tk}:{}});if(r.status==404)return {};if(!r.ok)throw new Error('Buluttan okunamadı ('+r.status+')');const d=await r.json();return JSON.parse(d.fields.data.stringValue)}
 async function docSet(n,c){await nauth();const r=await fetch(FB+'/cfg/'+n,{method:'PATCH',headers:H(),body:JSON.stringify({fields:{data:{stringValue:JSON.stringify(c)}}})});if(!r.ok)throw new Error('Kayıt hatası '+r.status)}
 async function imgSet(id,d){await nauth();const r=await fetch(FB+'/imgs/'+id,{method:'PATCH',headers:H(),body:JSON.stringify({fields:{d:{stringValue:d}}})});if(!r.ok)throw new Error('Fotoğraf kaydedilemedi '+r.status)}
 async function imgGet(id){if(IC[id])return IC[id];try{const r=await fetch(FB+'/imgs/'+id);const j=await r.json();IC[id]=j.fields.d.stringValue;return IC[id]}catch(e){return ''}}
@@ -1426,7 +1426,7 @@ home2=h1;
 // veri okunamadıysa panelden kaydetme (boş panelin buluttaki veriyi silmesini önler)
 if(window.adSave){const as1=window.adSave;window.adSave=async function(){if(window.__admFail){const m=document.getElementById('admsg');if(m)m.textContent='Veri yüklenemedi, kaydedilmedi. Paneli kapatıp yeniden aç.';return}return as1.apply(this,arguments)}}
 // CFG'yi yenile: her 90 sn ve panelden kaydedince
-async function cfgRef(){try{const r=await fetch(FB+'/cfg/main');if(!r.ok)return;const d=await r.json();const c=JSON.parse(d.fields.data.stringValue);window.CFG=c;if(tab=='home'&&!sub&&!document.getElementById('adm'))draw()}catch(e){}}
+async function cfgRef(){try{let d;try{const r=await fetch(FB+'/cfg/main');if(r.ok)d=await r.json()}catch(e){}if(!d){try{d=await nf(FB+'/cfg/main')}catch(e){return}}const c=JSON.parse(d.fields.data.stringValue);window.CFG=c;if(tab=='home'&&!sub&&!document.getElementById('adm'))draw()}catch(e){}}
 setInterval(cfgRef,90000);
 if(window.adSave){const as0=window.adSave;window.adSave=async function(){const r=await as0.apply(this,arguments);setTimeout(cfgRef,1500);return r}}
 // bildirim (yalnızca derlemede google-services.json varsa)
