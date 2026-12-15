@@ -1426,8 +1426,9 @@ home2=h1;
 // veri okunamadıysa panelden kaydetme (boş panelin buluttaki veriyi silmesini önler)
 if(window.adSave){const as1=window.adSave;window.adSave=async function(){if(window.__admFail){const m=document.getElementById('admsg');if(m)m.textContent='Veri yüklenemedi, kaydedilmedi. Paneli kapatıp yeniden aç.';return}return as1.apply(this,arguments)}}
 // CFG'yi yenile: her 90 sn ve panelden kaydedince
-async function cfgRef(){try{let d;try{const r=await fetch(FB+'/cfg/main');if(r.ok)d=await r.json()}catch(e){}if(!d){try{d=await nf(FB+'/cfg/main')}catch(e){return}}const c=JSON.parse(d.fields.data.stringValue);window.CFG=c;if(tab=='home'&&!sub&&!document.getElementById('adm'))draw()}catch(e){}}
+async function cfgRef(){try{let d;try{const r=await fetch(FB+'/cfg/main');if(r.ok)d=await r.json()}catch(e){}if(!d){try{d=await nf(FB+'/cfg/main')}catch(e){return}}const c=JSON.parse(d.fields.data.stringValue);window.CFG=c;if(!document.getElementById('adm')&&!document.getElementById('bp')&&(tab=='home'||tab=='dz'||(tab=='more'&&sub)))draw()}catch(e){}}
 setInterval(cfgRef,90000);
+setInterval(()=>{if(!window.CFG)cfgRef()},8000);
 if(window.adSave){const as0=window.adSave;window.adSave=async function(){const r=await as0.apply(this,arguments);setTimeout(cfgRef,1500);return r}}
 // bildirim (yalnızca derlemede google-services.json varsa)
 setTimeout(async()=>{try{const P=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&window.__PUSH&&Capacitor.Plugins.PushNotifications;if(!P)return;P.addListener('registrationError',()=>{});P.addListener('pushNotificationReceived',n=>{try{toast('🔔 '+(n.title||'')+' '+(n.body||''))}catch(e){}});const r=await P.requestPermissions();if(r&&r.receive=='granted')await P.register()}catch(e){}},25000);
