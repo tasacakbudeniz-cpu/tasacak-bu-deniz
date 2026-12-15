@@ -864,7 +864,7 @@ async function netInit(){try{
  if(d&&d.fields){const c=JSON.parse(nv(d.fields.s));if((c.m||0)>S.m){Object.assign(S,c);sv();th();toast('☁️ Kayıtların geri yüklendi');if(!sub)draw()}}
  NET.on=1;NL='';toast('☁️ Bulut bağlandı');netTick();setInterval(netTick,20000);document.addEventListener('visibilitychange',()=>document.hidden&&netTick());
  if(tab=='rank'&&!sub)draw()
-}catch(e){console.warn('net',e);if(e.code!='NOAUTH')toast('☁️ Bulut hatası: '+String(e.code||e.message).slice(0,70))}}
+}catch(e){console.warn('net',e);if(e.code!='NOAUTH')toast('☁️ Bulut hatası: '+String(e.code||e.message).slice(0,70));window.__netTry=(window.__netTry||0)+1;if(!NET.on&&window.__netTry<=12)setTimeout(netInit,6000)}}
 netInit();
 async function netTick(){if(!NET.on||NET.bz)return;NET.bz=1;const u=NET.uid;
  try{const j=JSON.stringify(S);if(j!=NL){await nset('users/'+u,{s:{stringValue:j}});NL=j}
