@@ -1513,7 +1513,7 @@ async function dmLoad(){const cu=ST.cur;if(!cu)return;const rows=await runQ('dm/
 async function dmEnsure(){const cu=ST.cur;const p=[MY(),cu.o].sort();const me=S.n||'Hayran';const nm=x=>x==MY()?me:cu.on;
  try{await nauth();await nf(FB+'/dm?documentId='+cu.c,{fields:{users:{arrayValue:{values:[{stringValue:p[0]},{stringValue:p[1]}]}},n1:{stringValue:nm(p[0])},n2:{stringValue:nm(p[1])},lt:{integerValue:'0'}}})}catch(e){}}
 
-window.dmOpen=async function(u,name){if(!NET.on||!MY()){toast('Bağlantı yok, biraz sonra dene');return}if(u==MY())return;ST.cur={c:cidOf(MY(),u),o:u,on:name||'Hayran'};ST.msgs=[];ST.init=0;ST.pt=0;go('dm')};
+window.dmOpen=async function(u,name){if(!NET.on||!MY()){toast('Bağlantı yok, biraz sonra dene');return}if(u==MY())return;ST.cur={c:cidOf(MY(),u),o:u,on:name||'Hayran'};ST.msgs=[];ST.init=0;ST.pt=0;if(window.closeBot)closeBot();try{await dmEnsure()}catch(e){}go('dm')};
 window.dmOpenE=function(u,n){window.dmOpen(u,decodeURIComponent(n||''))};
 window.dmSend=async function(){const i=document.getElementById('dmin');const t=(i&&i.value||'').trim();if(!t)return;if(BAD.test(t)){toast('Uygun olmayan kelime içeriyor');return}if(ST.blk.some(b=>b.x==ST.cur.o)){toast('Bu kişiyi engelledin');return}const n=Date.now();if(n-ST.lastS<1500){toast('Biraz bekle');return}ST.lastS=n;i.value='';
  try{await dmEnsure();await mkF('dm/'+ST.cur.c+'/m',{u:MY(),t:t.slice(0,300),ts:n,r:false});await patch('dm/'+ST.cur.c,{lt:n,lu:MY(),lr:false});await dmLoad();draw()}catch(e){toast('Gönderilemedi: '+String(e.message).slice(0,50))}};
