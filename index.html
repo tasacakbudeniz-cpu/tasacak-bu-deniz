@@ -1556,33 +1556,93 @@ setInterval(()=>{if(sub=='dm'&&ST.cur&&document.activeElement&&document.activeEl
 setInterval(()=>{if(sub=='dm'&&ST.cur)getPres(ST.cur.o).then(t=>{ST.pt=t;if(sub=='dm'&&document.activeElement.id!='dmin')draw()})},30000);
 })();
 </script>
-<script>// hayranlar.js — giriş yapan hayranların listesi (pres koleksiyonundan), profil açılır
+<script>// hayran2.js — Hayranlar (çevrimiçi + sıralamadaki herkes) ve Sıralama kategorileri
 (function(){
-const HZ={us:[],err:'',init:0};
-window.HZ=HZ;
-const MY=()=>NET.uid||'';
-async function hzLoad(){
- await nauth();
- const r=await fetch(FB+':runQuery',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+NET.tk},body:JSON.stringify({structuredQuery:{from:[{collectionId:'pres'}],orderBy:[{field:{fieldPath:'t'},direction:'DESCENDING'}],limit:200}})});
- if(!r.ok)throw new Error('HTTP'+r.status);
- const j=await r.json();
- HZ.us=(j||[]).filter(x=>x.document).map(x=>{const f=x.document.fields||{};return{u:String(x.document.name).split('/').pop(),t:+((f.t||{}).integerValue)||0,n:((f.n||{}).stringValue)||'Hayran'}});
-}
-function hzPage(){
- if(!HZ.init){HZ.init=1;Promise.all([hzLoad(),(typeof ST_DM!=='undefined'&&ST_DM.blk.length===0)?Promise.resolve():null]).then(()=>{if(sub=='users')draw()}).catch(e=>{HZ.err=String(e.message).slice(0,50);if(sub=='users')draw()})}
- const me=MY();const now=Date.now();
- const bl=(typeof ST_DM!=='undefined'&&ST_DM.blk)?ST_DM.blk.map(b=>b.x):[];
- const L=HZ.us.filter(x=>x.u!=me&&!bl.includes(x.u));
- L.forEach(x=>{if(typeof ST_DM!=='undefined'&&!(x.u in ST_DM.av)){ST_DM.av[x.u]='';nf(FB+'/av2/'+x.u).then(d=>{ST_DM.av[x.u]=d&&d.fields?((d.fields.d||{}).stringValue||''):'';if(sub=='users')draw()}).catch(()=>{})}});
- let h=bk()+'<h2>👥 Hayranlar</h2><div class="c s">Uygulamaya giriş yapmış hayranlar. 🟢 = şu an çevrimiçi. Birine dokun, profilini gör ve mesaj gönder.</div><button class="g" onclick="HZ.init=0;draw()">🔄 Yenile</button>';
- if(HZ.err)h+=`<div class="c s">Yüklenemedi: ${esc(HZ.err)}</div>`;
- h+=L.map(x=>{const on=now-x.t<120000;const av=(typeof ST_DM!=='undefined'&&ST_DM.av[x.u])?`<img src="data:image/jpeg;base64,${ST_DM.av[x.u]}" style="width:40px;height:40px;border-radius:50%;object-fit:cover">`:'<div style="width:40px;height:40px;border-radius:50%;background:#ffffff1a;display:flex;align-items:center;justify-content:center">👤</div>';
-  const st=on?'🟢 Çevrimiçi':'Son görülme '+new Date(x.t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-  return `<div class="c" style="cursor:pointer" onclick="openReal('${x.u}')"><div class="r" style="align-items:center;gap:10px">${av}<div><b>${esc(x.n)}</b><div class="s" style="font-size:12px">${st}</div></div></div></div>`}).join('');
- if(!L.length&&!HZ.err&&HZ.init)h+='<div class="c s">Henüz kimse görünmüyor. Uygulamayı yeni sürümle açan hayranlar burada çıkar.</div>';
+const GM=[['kart','🃏','Kart Eşleştirme','En yüksek skor'],['pf','🕹️','Platform','Toplam skor'],['flp','🐟','Dalga Kuşu','En yüksek skor'],['kim','🎭','Kim Oynuyor?','En yüksek skor'],['kel','🔤','Kelime Avı','En yüksek skor'],['sup','💛','Destekçiler','İzlenen reklam']];
+const CATS=[['w','🗓️ Haftalık'],['m','🏆 Aylık']].concat(GM.map(g=>[g[0],g[1]+' '+g[2]]));
+const ME=()=>NET.uid||'';
+const fmt=t=>new Date(t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const safe=p=>p.then(r=>({ok:1,r})).catch(e=>({ok:0,e:String(e.message||e).slice(0,40)}));
+function needAv(u){if(typeof ST_DM==='undefined'||!u||u in ST_DM.av)return;ST_DM.av[u]='';nf(FB+'/av2/'+u).then(d=>{ST_DM.av[u]=d&&d.fields?((d.fields.d||{}).stringValue||''):'';if(sub=='users'||(tab=='rank'&&!sub))draw()}).catch(()=>{})}
+function PHOTO(u,av){const p=(typeof ST_DM!=='undefined'&&ST_DM.av)?ST_DM.av[u]:'';const sty='width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none';
+ if(p)return `<img src="data:image/jpeg;base64,${p}" style="${sty}">`;
+ if(typeof PIMG!=='undefined'&&PIMG[av])return `<img src="${PIMG[av]}" style="${sty}">`;
+ return '<div style="width:40px;height:40px;border-radius:50%;background:#ffffff1a;display:flex;align-items:center;justify-content:center;flex:none">👤</div>'}
+
+// ---- Hayranlar ----
+const HYR={us:[],src:{},err:'',init:0,busy:0};
+window.HYR=HYR;
+async function huLoad(){HYR.busy=1;
+ try{
+  const [a,b,c]=await Promise.all([
+   safe(fq('','pres',{orderBy:[{field:{fieldPath:'t'},direction:'DESCENDING'}],limit:300})),
+   safe(fq(np('m')+'/'+nk('m'),'p',{orderBy:[{field:{fieldPath:'wp'},direction:'DESCENDING'}],limit:300})),
+   safe(fq(np('w')+'/'+nk('w'),'p',{orderBy:[{field:{fieldPath:'wp'},direction:'DESCENDING'}],limit:300}))]);
+  const map={};const g=id=>map[id]||(map[id]={u:id,pn:'',n:'',av:0,t:0});
+  if(a.ok)a.r.forEach(o=>{const x=g(o.id);x.pn=String(o.n||'');x.t=Math.max(x.t,+o.t||0)});
+  [b,c].forEach(s=>{if(s.ok)s.r.forEach(o=>{const x=g(o.id);x.n=x.n||String(o.n||'');if(o.av!=null)x.av=+o.av||0})});
+  HYR.us=Object.values(map).filter(x=>x.u!=ME()).sort((p,q)=>q.t-p.t);
+  HYR.src={giris:a.ok?a.r.length:'hata',siralama:(b.ok?b.r.length:'hata')+' / '+(c.ok?c.r.length:'hata')};
+  HYR.err=[a,b,c].filter(s=>!s.ok).map(s=>s.e).join(' | ');
+ }catch(e){HYR.err=String(e.message||e).slice(0,50)}
+ HYR.init=1;HYR.busy=0;if(sub=='users')draw()}
+function usPage(){
+ if(!HYR.init&&!HYR.busy)huLoad();
+ const now=Date.now();
+ const L=HYR.us.filter(x=>!(typeof ST_DM!=='undefined'&&ST_DM.blk&&ST_DM.blk.some(b=>b.x==x.u)));
+ L.forEach(x=>needAv(x.u));
+ const on=L.filter(x=>now-x.t<120000).length;
+ let h=bk()+'<h2>👥 Hayranlar</h2><div class="c s">Giriş yapmış ve sıralamaya girmiş herkes. 🟢 = şu an çevrimiçi. Dokun: profil ve mesaj.</div><button class="g" onclick="HYR.init=0;draw()">🔄 Yenile</button>';
+ if(HYR.busy)h+='<div class="c s">Yükleniyor…</div>';
+ if(HYR.err)h+=`<div class="c s">Bazı kaynaklar okunamadı: ${esc(HYR.err)}</div>`;
+ if(HYR.init)h+=`<div class="s" style="margin:6px 0">${L.length} hayran · 🟢 ${on} çevrimiçi · kaynak: giriş ${HYR.src.giris||'-'}, sıralama ${HYR.src.siralama||'-'}</div>`;
+ h+=L.map(x=>{const st=now-x.t<120000?'🟢 Çevrimiçi':x.t?'Son görülme '+fmt(x.t):'Sıralamada';
+  return `<div class="c" style="cursor:pointer" onclick="openReal('${x.u}')"><div class="r" style="align-items:center;gap:10px">${PHOTO(x.u,x.av)}<div style="flex:1;min-width:0"><b>${esc(x.pn||x.n||'Oyuncu')}</b><div class="s" style="font-size:12px">${st}</div></div></div></div>`}).join('');
+ if(HYR.init&&!HYR.busy&&!L.length)h+='<div class="c s">Kimse görünmüyor. Yenile’ye bas; hâlâ boşsa ekrandaki kaynak sayılarını yaz.</div>';
  return h}
-SUBS.users=hzPage;SM.users='tp';
-setInterval(()=>{if(sub=='users'){HZ.init=0;draw()}},60000);
+SUBS.users=usPage;SM.users='tp';
+setInterval(()=>{if(sub=='users'&&!HYR.busy){HYR.init=0;draw()}},60000);
+
+// ---- Sıralama kategorileri ----
+const RKC={cat:'w',rows:{},err:{},at:{},busy:{}};
+window.RKC=RKC;
+window.rcSet=c=>{RKC.cat=c;if(c=='w'||c=='m')rk=c;else rk='g';draw();rcLoad(c)};
+async function countGt(par,f,v){const r=await nf(FB+'/'+par+':runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'p'}],where:{fieldFilter:{field:{fieldPath:f},op:'GREATER_THAN',value:{integerValue:String(v)}}}},aggregations:[{alias:'c',count:{}}]}});return+((r&&r[0]&&r[0].result&&r[0].result.aggregateFields.c.integerValue)||0)}
+async function fetchCat(c){
+ const me=ME(),isP=c=='w'||c=='m';
+ const par=isP?np(c)+'/'+nk(c):'lbg/'+c,f=isP?'wp':'v';
+ const rows=await fq(par,'p',{orderBy:[{field:{fieldPath:f},direction:'DESCENDING'}],limit:20});
+ const list=rows.map(o=>({u:o.id,n:o.n||'Oyuncu',p:+o[f]||0,av:o.av,me:o.id==me}));
+ let mv=+(isP?(c=='w'?S.wp:S.mo):((S.lb||{})[c]))||0;
+ let mine=null;
+ if(me&&!list.some(x=>x.me)&&mv>0){const g=await countGt(par,f,mv);mine={u:me,n:S.n||'Sen',p:mv,av:S.av,rank:g+1,me:1}}
+ return {list,mine}}
+function rcLoad(c,force){if(!NET.on||!NET.uid||RKC.busy[c])return;if(!force&&RKC.at[c]&&Date.now()-RKC.at[c]<60000)return;
+ RKC.busy[c]=1;
+ fetchCat(c).then(r=>{RKC.rows[c]=r;RKC.err[c]='';RKC.at[c]=Date.now()}).catch(e=>{RKC.err[c]=String(e.message||e).slice(0,50)}).then(()=>{RKC.busy[c]=0;if(tab=='rank'&&!sub&&RKC.cat==c)draw()})}
+function row(x,i,RW){const m=i<=3?['🥇','🥈','🥉'][i-1]:i+'.';const uid=x.u||NET.uid;
+ return `<div class="c ${x.me?'hl':''}" style="cursor:pointer" onclick="openReal('${uid}')"><div class="r" style="align-items:center;gap:8px">${PHOTO(uid,x.av)}<span style="flex:1;min-width:0">${m} ${esc(x.n)}</span><span><b>${x.p}</b>${RW&&RW[i]?` <span class="s">+${RW[i]} 🐟</span>`:''}</span></div></div>`}
+window.rankNet=function(){
+ if(rk=='w'||rk=='m')RKC.cat=rk;
+ const c=RKC.cat,isP=c=='w'||c=='m',nd=new Date();
+ const left=c=='w'?7-dow():c=='m'?new Date(nd.getFullYear(),nd.getMonth()+1,0).getDate()-nd.getDate()+1:0;
+ const RW=c=='w'?[0,300,200,120,60,60]:c=='m'?[0,1000,600,400,200,200]:null;
+ const gm=GM.find(g=>g[0]==c);
+ let h='<h2>🏆 Sıralama</h2>';
+ h+='<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px">'+CATS.map(x=>`<button class="${x[0]==c?'b':'g'}" style="padding:8px 12px;white-space:nowrap;width:auto" onclick="rcSet('${x[0]}')">${x[1]}</button>`).join('')+'</div>';
+ h+=`<div class="c hl"><b>${isP?(c=='w'?'🗓️ Haftanın 1.’si · +300 🐟':'🏆 Ayın 1.’si · +1.000 🐟')+' · '+left+' gün kaldı':'Tüm zamanlar · '+(gm?gm[3]:'')}</b></div>`;
+ if(!NET.on||!NET.uid)return h+'<div class="c s">Sıralama için internete bağlan.</div>';
+ const d=RKC.rows[c];
+ if(RKC.err[c])h+=`<div class="c s">Yüklenemedi: ${esc(RKC.err[c])}</div><button class="g" onclick="rcLoad('${c}',true);draw()">Tekrar dene</button>`;
+ if(!d)return h+'<div class="c s">Yükleniyor…</div>';
+ d.list.forEach(x=>needAv(x.u));
+ if(!d.list.length)h+='<div class="c s">Bu kategoride henüz puan yok. İlk puanı sen yaz, listenin başına geç! 🏆</div>';
+ h+=d.list.map((x,i)=>row(x,i+1,RW)).join('');
+ if(d.mine){needAv(NET.uid);h+='<div class="s" style="text-align:center">⋯</div>'+row(d.mine,d.mine.rank,null)}
+ else if(!d.list.some(x=>x.me))h+='<div class="c s">Bu kategoride puanın henüz yok. Oyna, listeye gir!</div>';
+ h+=`<div class="s" style="margin-top:8px">Yaklaşık bir dakikada güncellenir${isP?' · haftalık sıra her Pazartesi, aylık sıra her ayın 1’inde sıfırlanır':''}. <u onclick="go('prize')">Kurallar</u></div>`;
+ return h};
+setInterval(()=>{if(tab=='rank'&&!sub)rcLoad(RKC.cat,true)},60000);
 })();
 </script>
 </body></html>
