@@ -243,7 +243,7 @@ const HUB={
 gm:['🎮 Oyunlar',[['#','Quiz'],['❓','Quiz','Tüm modlar: günlük, ani ölüm, bölüm quizleri…',"nav('play')"],['⚔️','Quiz Arenası','Rakip bul, düello yap, sıralamaya gir',"find()"],['🏆','Lig','Haftalık ve aylık sıralama',"nav('rank')"],['#','Eğlence'],['🃏','Kart Eşleştirme','Karakterleri eşleştir, hamsi kazan',"go('mem')"],['🐟','Dalga Kuşu','Dokun, uç, hamsi topla',"go('flp')"],['🎭','Kim Oynuyor?','Karakter–oyuncu eşleştirme, skor yap',"go('kim')"],['🔤','Kelime Avı','Karışık harflerden kelimeyi bul',"go('kel')"],['🏃','Platform Macerası','10 bölümlük hikâyeli macera',"go('plat')"],['#','Gelişim'],['📝','Yanlışlarım','Hata yaptığın soruları tekrar et',"go('wrong')"],['📊','Analiz','Konu başarın ve son maçların',"go('ana')"],['#','Ödül & Kredi'],['💳','Kredi Mağazası','Kredi al, oyun hakkı kazan',"go('cstore')"],['🏆','Sıralama Kuralları','Puanlar ve hamsi hediyeleri',"go('prize')"]]],
 dz:['📺 Dizi',[['#','Keşfet'],['📺','Bölümler','İzlediklerini işaretle, puanla',"go('eps')"],['⭐','Bölüm Puanlarım','Puanların ve yorumların',"go('epr')"],['ℹ️','Dizi Hakkında','Yapım, ekip ve çekim yerleri',"go('hakk')"],['🎬','Fragmanlar','YouTube\'da fragman ara',"go('trl')"],
 ['🔴','Canlı Yayın','Yayın varsa buradan izle',"go('live')"],['📸','Fotoğraflar','Fotoğraf galerisi',"go('fotg')"],['🎭','Karakterler','Oyuncu ve karakter bilgileri',"go('chars')"],['🎭','Ana Oyuncu Kadrosu','Fotoğraflar, Instagram ve IMDb',"go('cast')"],['#','Eğlence'],['🔮','Hangi Karakter Sensin?','Testi çöz, kartını paylaş',"go('test')"],['🃏','Koleksiyon','Karakter kartlarını topla',"go('coll')"]]],
-tp:['💬 Topluluk',[['#','Şimdi'],['🎬','Fan Akışı','Fragman ve fotoğraflar, yorum yap',"go('feed')"],['⚖️','Adil mi? Esme mi?','Zor seçimler, kimi seçersin?',"go('adil')"],['🧩','Teori Köşesi','Teorini yaz, haftalık konuları tartış',"go('club')"],['#','Yakında'],['📊','Anket & Oylama','Favori karakter, haftanın sorusu',"go('anket')"],['🗨️','Fan Chat','Diğer hayranlarla sohbet',0]]],
+tp:['💬 Topluluk',[['#','Şimdi'],['🎬','Fan Akışı','Fragman ve fotoğraflar, yorum yap',"go('feed')"],['⚖️','Adil mi? Esme mi?','Zor seçimler, kimi seçersin?',"go('adil')"],['🧩','Teori Köşesi','Teorini yaz, haftalık konuları tartış',"go('club')"],['#','Yakında'],['📊','Anket & Oylama','Favori karakter, haftanın sorusu',"go('anket')"],['🗨️','Fan Chat','Genel oda, herkes yazabilir',"go('chat')"]]],
 up:['⚙️ Uygulama',[['#','Hesabım'],['👤','Profil','Adın, fotoğrafın, rozetlerin',"nav('prof')"],['🔐','Hesabım','Kullanıcı adı, çıkış, hesabı sil',"go('acc')"],['🛍️','Hamsi Mağazası','Çerçeve, unvan, tema',"go('shop')"],['⚙️','Ayarlar','Ses, müzik, titreşim',"go('set')"],['#','Destek'],['💛','Uygulamaya Destek','Reklam izle, destek ol',"go('sup')"],['⭐','Puanla','Uygulamayı değerlendir',"go('rate')"],['#','Yasal'],['🔒','Gizlilik Politikası','Verilerin nasıl kullanılır',"lgv('priv')"],['📄','Kullanım Şartları','Kurallar ve sorumluluk',"lgv('terms')"],['🚫','Engellediklerim','Engellenen kullanıcılar',"go('blk')"],['📤','Uygulamayı Paylaş','Arkadaşlarına öner',"shareApp()"]]]};
 const PAL=['#2b7fd9,#0a3a8a','#d9772b,#8a3b0a','#8a5bd9,#3b1a8a','#d92b6e,#7a0a3a','#2bd98f,#0a8a52','#d9b72b,#7a6200','#2bb8d9,#0a5a7a','#d94a2b,#7a1a0a'],PO={gm:1,dz:0,tp:4,up:2},BN={gm:['#d9772b,#04101f','Quiz, arena, oyunlar ve ödüller'],dz:['#1d6fa5,#04101f','Bölümler, fragmanlar, oyuncular'],tp:['#0a8a52,#04101f','Paylaş, oyla, tartış'],up:['#8a5bd9,#04101f','Hesabın, ayarlar ve destek']};
 function hub(k,pre=''){const h=HUB[k];let n=0,o='',g='';const fl=()=>{if(g){o+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${g}</div>`;g=''}};
@@ -1436,6 +1436,49 @@ if(window.adSave){const as0=window.adSave;window.adSave=async function(){const r
 setTimeout(async()=>{try{const P=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&window.__PUSH&&Capacitor.Plugins.PushNotifications;if(!P)return;P.addListener('registrationError',()=>{});P.addListener('pushNotificationReceived',n=>{try{toast('🔔 '+(n.title||'')+' '+(n.body||''))}catch(e){}});const r=await P.requestPermissions();if(r&&r.receive=='granted')await P.register()}catch(e){}},25000);
 // CFG gelince anasayfayı tazele
 let n=0;const t=setInterval(()=>{n++;if(window.CFG||n>15){clearInterval(t);if(window.CFG&&tab=='home'&&!sub)draw()}},1000);
+})();
+</script>
+<script>// sohbet.js — Teori Köşesi (kalıcı, herkese açık) + Fan Chat (genel oda)
+(function(){
+const BAD=/\b(amk|aq|orospu|siktir|piç|yarrak|göt)\b/i;
+window.TC={p:null,c:[],err:'',init:0};window.CH={m:[],err:'',init:0,last:0};
+const fv=(f,k)=>f&&f[k]?(f[k].stringValue!=null?f[k].stringValue:f[k].integerValue!=null?+f[k].integerValue:''):'';
+const idOf=n=>String(n||'').split('/').pop();
+const F=o=>{const f={};for(const k in o){const v=o[k];f[k]=typeof v=='number'?{integerValue:String(v)}:{stringValue:String(v)}}return f};
+async function lst(col,n){const d=await nf(FB+'/'+col+'?pageSize='+n);return (d&&d.documents||[]).map(x=>({id:idOf(x.name),f:x.fields||{},ts:+fv(x.fields,'ts')||0}))}
+async function del(col,id){await nauth();const r=await fetch(FB+'/'+col+'/'+id,{method:'DELETE',headers:{Authorization:'Bearer '+NET.tk}});if(!r.ok)throw new Error('Silinemedi '+r.status)}
+async function tLoad(){try{const [p,c]=await Promise.all([lst('teori',100),lst('teoriYorum',300)]);TC.p=p.sort((a,b)=>b.ts-a.ts);TC.c=c;TC.err=''}catch(e){TC.p=TC.p||[];TC.err=String(e.code||e.message).slice(0,60)}}
+async function sLoad(){try{const m=await lst('sohbet',100);CH.m=m.sort((a,b)=>a.ts-b.ts).slice(-60);CH.err=''}catch(e){CH.err=String(e.code||e.message).slice(0,60)}}
+async function create(col,o,after){if(!NET.on||!NET.uid){toast('Bağlantı yok, biraz sonra dene');return false}try{await nauth();await nf(FB+'/'+col,{fields:F(o)});toast('✅ Kaydedildi');if(after)await after();return true}catch(e){toast('Kaydedilmedi: '+String(e.code||e.message).slice(0,50));return false}}
+const nm=()=>S.n||'Hayran';
+
+// ---- Teori Köşesi ----
+window.post=function(i){const t=prompt(i>=0?TP[i]:'Teorini yaz (en çok 600 karakter):');if(!t||!t.trim())return;const x=t.trim().slice(0,600);if(BAD.test(x)){toast('Uygun olmayan kelime içeriyor');return}create('teori',{t:(i>=0?TP[i]+' — ':'')+x,u:NET.uid||'',n:nm(),ts:Date.now()},async()=>{TC.init=0;await tLoad();draw()})};
+window.tyc=function(id){const t=prompt('Yorumun (en çok 300 karakter):');if(!t||!t.trim())return;const x=t.trim().slice(0,300);if(BAD.test(x)){toast('Uygun olmayan kelime içeriyor');return}create('teoriYorum',{p:id,t:x,u:NET.uid||'',n:nm(),ts:Date.now()},async()=>{await tLoad();draw()})};
+window.rpt=function(col,id,txt){if(!confirm('Bu içeriği bildirmek istiyor musun?'))return;create('raporlar',{k:col,r:id,u:NET.uid||'',ts:Date.now()})};
+window.adel=async function(col,id){if(!confirm('Silinsin mi?'))return;try{await del(col,id);toast('🗑️ Silindi');if(col=='sohbet')await sLoad();else await tLoad();draw()}catch(e){toast(String(e.message).slice(0,60))}};
+function club2(){if(!TC.init){TC.init=1;tLoad().then(()=>{if(sub=='club')draw()})}
+ if(FD.adm==null&&NET.on)admChk();
+ const P=TC.p||[];let h=bk()+'<h2>💬 Teori Köşesi</h2><div class="c s">Herkes burada teorisini yazabilir. Yazılar kalıcıdır, herkes görür.</div><button class="b" onclick="post()">✍️ Teori Yaz</button><h3>Tartışma konuları</h3>'+TP.map((t,i)=>`<button class="g" onclick="post(${i})">${esc(t)}</button>`).join('')+'<h3>Yazılar</h3>';
+ if(TC.err)h+=`<div class="c s">Yüklenemedi: ${esc(TC.err)}</div>`;
+ else if(!P.length)h+='<div class="c s">Henüz yazı yok. İlk teoriyi sen yaz!</div>';
+ P.forEach(p=>{const cs=TC.c.filter(c=>fv(c.f,'p')==p.id);h+=`<div class="c"><div style="white-space:pre-wrap">${esc(fv(p.f,'t'))}</div><div class="s" style="margin-top:6px">${esc(fv(p.f,'n'))}</div><div class="r" style="margin-top:8px"><button class="g" style="width:auto" onclick="tyc('${p.id}')">💬 ${cs.length} · Yorum yaz</button><button class="g" style="width:auto" onclick="rpt('teori','${p.id}')">⚠️ Bildir</button>${FD.adm?`<button class="g" style="width:auto" onclick="adel('teori','${p.id}')">🗑️</button>`:''}</div>${cs.map(c=>`<div class="s" style="margin:6px 0 0 10px">↳ <b>${esc(fv(c.f,'n'))}:</b> ${esc(fv(c.f,'t'))}${FD.adm?` <a onclick="adel('teoriYorum','${c.id}')">🗑️</a>`:''}</div>`).join('')}</div>`});
+ return h+'<button class="g" style="margin-top:10px" onclick="TC.init=0;draw()">🔄 Yenile</button>';
+}
+
+// ---- Fan Chat (genel oda) ----
+window.chSend=function(){const i=document.getElementById('chin');const t=(i&&i.value||'').trim();if(!t)return;if(BAD.test(t)){toast('Uygun olmayan kelime içeriyor');return}const n=Date.now();if(n-CH.last<5000){toast('Biraz bekle');return}CH.last=n;i.value='';create('sohbet',{t:t.slice(0,300),u:NET.uid||'',n:nm(),ts:n},async()=>{await sLoad();draw()})};
+function chat2(){if(!CH.init){CH.init=1;sLoad().then(()=>{if(sub=='chat')draw()})}
+ if(FD.adm==null&&NET.on)admChk();
+ let h=bk()+'<h2>🗨️ Fan Chat</h2><div class="c s">Genel oda. Herkes buradan yazabilir. Kurallara uy, uygunsuz mesajı bildir.</div>';
+ if(CH.err)h+=`<div class="c s">Yüklenemedi: ${esc(CH.err)}</div>`;
+ h+='<div id="chl" style="max-height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px">'+CH.m.map(m=>`<div class="c" style="padding:8px 10px"><b style="font-size:13px">${esc(fv(m.f,'n'))}</b> <span class="s" style="font-size:11px">${new Date(m.ts).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}</span><div>${esc(fv(m.f,'t'))}</div><div class="r" style="justify-content:flex-end;gap:10px"><a class="s" style="font-size:12px" onclick="rpt('sohbet','${m.id}')">⚠️ bildir</a>${FD.adm?`<a class="s" style="font-size:12px" onclick="adel('sohbet','${m.id}')">🗑️ sil</a>`:''}</div></div>`).join('')+'</div>';
+ return h+'<div class="r" style="margin-top:8px"><input id="chin" maxlength="300" placeholder="Mesaj yaz…" style="flex:1"><button class="b" style="width:auto" onclick="chSend()">Gönder</button></div>';
+}
+SUBS.club=club2;SUBS.chat=chat2;SM.chat='dz';
+// canlı görünüm: 10 sn'de bir yeni mesajlar (yazarken yenilenmez)
+setInterval(()=>{if(sub=='chat'&&NET.on&&document.activeElement&&document.activeElement.id!='chin')sLoad().then(()=>{if(sub=='chat'&&document.activeElement.id!='chin')draw()})},10000);
+window.TC=TC;window.CH=CH;
 })();
 </script>
 </body></html>
