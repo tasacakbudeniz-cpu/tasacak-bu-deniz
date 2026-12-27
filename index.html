@@ -243,7 +243,7 @@ const HUB={
 gm:['🎮 Oyunlar',[['#','Quiz'],['❓','Quiz','Tüm modlar: günlük, ani ölüm, bölüm quizleri…',"nav('play')"],['⚔️','Quiz Arenası','Rakip bul, düello yap, sıralamaya gir',"find()"],['🏆','Lig','Haftalık ve aylık sıralama',"nav('rank')"],['#','Eğlence'],['🃏','Kart Eşleştirme','Karakterleri eşleştir, hamsi kazan',"go('mem')"],['🐟','Dalga Kuşu','Dokun, uç, hamsi topla',"go('flp')"],['🎭','Kim Oynuyor?','Karakter–oyuncu eşleştirme, skor yap',"go('kim')"],['🔤','Kelime Avı','Karışık harflerden kelimeyi bul',"go('kel')"],['🏃','Platform Macerası','10 bölümlük hikâyeli macera',"go('plat')"],['#','Gelişim'],['📝','Yanlışlarım','Hata yaptığın soruları tekrar et',"go('wrong')"],['📊','Analiz','Konu başarın ve son maçların',"go('ana')"],['#','Ödül & Kredi'],['💳','Kredi Mağazası','Kredi al, oyun hakkı kazan',"go('cstore')"],['🏆','Sıralama Kuralları','Puanlar ve hamsi hediyeleri',"go('prize')"]]],
 dz:['📺 Dizi',[['#','Keşfet'],['📺','Bölümler','İzlediklerini işaretle, puanla',"go('eps')"],['⭐','Bölüm Puanlarım','Puanların ve yorumların',"go('epr')"],['ℹ️','Dizi Hakkında','Yapım, ekip ve çekim yerleri',"go('hakk')"],['🎬','Fragmanlar','YouTube\'da fragman ara',"go('trl')"],
 ['🔴','Canlı Yayın','Yayın varsa buradan izle',"go('live')"],['📸','Fotoğraflar','Fotoğraf galerisi',"go('fotg')"],['🎭','Karakterler','Oyuncu ve karakter bilgileri',"go('chars')"],['🎭','Ana Oyuncu Kadrosu','Fotoğraflar, Instagram ve IMDb',"go('cast')"],['#','Eğlence'],['🔮','Hangi Karakter Sensin?','Testi çöz, kartını paylaş',"go('test')"],['🃏','Koleksiyon','Karakter kartlarını topla',"go('coll')"]]],
-tp:['💬 Topluluk',[['#','Şimdi'],['🎬','Fan Akışı','Fragman ve fotoğraflar, yorum yap',"go('feed')"],['⚖️','Adil mi? Esme mi?','Zor seçimler, kimi seçersin?',"go('adil')"],['🧩','Teori Köşesi','Teorini yaz, haftalık konuları tartış',"go('club')"],['#','Yakında'],['📊','Anket & Oylama','Favori karakter, haftanın sorusu',"go('anket')"],['🗨️','Fan Chat','Genel oda, herkes yazabilir',"go('chat')"]]],
+tp:['💬 Topluluk',[['#','Şimdi'],['🎬','Fan Akışı','Fragman ve fotoğraflar, yorum yap',"go('feed')"],['⚖️','Adil mi? Esme mi?','Zor seçimler, kimi seçersin?',"go('adil')"],['🧩','Teori Köşesi','Teorini yaz, haftalık konuları tartış',"go('club')"],['#','Yakında'],['📊','Anket & Oylama','Favori karakter, haftanın sorusu',"go('anket')"],['🗨️','Fan Chat','Genel oda, herkes yazabilir',"go('chat')"],['💬','Özel Mesajlar','Birebir sohbetler',"go('dms')"],['🖼️','Profil resmim','Fotoğrafını ekle',"go('avatar')"]]],
 up:['⚙️ Uygulama',[['#','Hesabım'],['👤','Profil','Adın, fotoğrafın, rozetlerin',"nav('prof')"],['🔐','Hesabım','Kullanıcı adı, çıkış, hesabı sil',"go('acc')"],['🛍️','Hamsi Mağazası','Çerçeve, unvan, tema',"go('shop')"],['⚙️','Ayarlar','Ses, müzik, titreşim',"go('set')"],['#','Destek'],['💛','Uygulamaya Destek','Reklam izle, destek ol',"go('sup')"],['⭐','Puanla','Uygulamayı değerlendir',"go('rate')"],['#','Yasal'],['🔒','Gizlilik Politikası','Verilerin nasıl kullanılır',"lgv('priv')"],['📄','Kullanım Şartları','Kurallar ve sorumluluk',"lgv('terms')"],['🚫','Engellediklerim','Engellenen kullanıcılar',"go('blk')"],['📤','Uygulamayı Paylaş','Arkadaşlarına öner',"shareApp()"]]]};
 const PAL=['#2b7fd9,#0a3a8a','#d9772b,#8a3b0a','#8a5bd9,#3b1a8a','#d92b6e,#7a0a3a','#2bd98f,#0a8a52','#d9b72b,#7a6200','#2bb8d9,#0a5a7a','#d94a2b,#7a1a0a'],PO={gm:1,dz:0,tp:4,up:2},BN={gm:['#d9772b,#04101f','Quiz, arena, oyunlar ve ödüller'],dz:['#1d6fa5,#04101f','Bölümler, fragmanlar, oyuncular'],tp:['#0a8a52,#04101f','Paylaş, oyla, tartış'],up:['#8a5bd9,#04101f','Hesabın, ayarlar ve destek']};
 function hub(k,pre=''){const h=HUB[k];let n=0,o='',g='';const fl=()=>{if(g){o+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${g}</div>`;g=''}};
@@ -1479,6 +1479,81 @@ SUBS.club=club2;SUBS.chat=chat2;SM.chat='dz';
 // canlı görünüm: 10 sn'de bir yeni mesajlar (yazarken yenilenmez)
 setInterval(()=>{if(sub=='chat'&&NET.on&&document.activeElement&&document.activeElement.id!='chin')sLoad().then(()=>{if(sub=='chat'&&document.activeElement.id!='chin')draw()})},10000);
 window.TC=TC;window.CH=CH;
+})();
+</script>
+<script>// dm.js — birebir mesaj (WhatsApp tarzı), çevrimiçi, okundu bilgisi, profil resmi, engelle/bildir
+(function(){
+const BAD=/\b(amk|aq|orospu|siktir|piç|yarrak|göt)\b/i;
+const ST={cv:[],cvInit:0,cvErr:'',cur:null,msgs:[],init:0,blk:[],av:{},pt:0,lastS:0,err:''};
+window.ST_DM=ST;
+const MY=()=>NET.uid||'';
+const V=(f,k)=>{const x=f&&f[k];if(!x)return'';if(x.stringValue!=null)return x.stringValue;if(x.integerValue!=null)return +x.integerValue;if(x.booleanValue!=null)return x.booleanValue;return''};
+const F=o=>{const f={};for(const k in o){const v=o[k];f[k]=typeof v=='boolean'?{booleanValue:v}:typeof v=='number'?{integerValue:String(v)}:{stringValue:String(v)}}return f};
+const hm=t=>new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+const onl=t=>Date.now()-t<120000;
+const cidOf=(a,b)=>[a,b].sort().join('_');
+const H=()=>({'Content-Type':'application/json',Authorization:'Bearer '+NET.tk});
+async function patch(path,fields){await nauth();const q=Object.keys(fields).map(k=>'updateMask.fieldPaths='+k).join('&');const r=await fetch(FB+'/'+path+'?'+q,{method:'PATCH',headers:H(),body:JSON.stringify({fields:F(fields)})});if(!r.ok)throw new Error('HTTP'+r.status);return r.json()}
+async function mk(path,fields,docId){await nauth();return nf(FB+'/'+path+(docId?'?documentId='+docId:''),{fields})}
+const mkF=(path,o,docId)=>mk(path,F(o),docId);
+async function del(path){await nauth();const r=await fetch(FB+'/'+path,{method:'DELETE',headers:H()});if(!r.ok)throw new Error('HTTP'+r.status)}
+async function runQ(parent,q){await nauth();const base=parent?FB+'/'+parent:FB;const r=await fetch(base+':runQuery',{method:'POST',headers:H(),body:JSON.stringify({structuredQuery:q})});if(!r.ok)throw new Error('HTTP'+r.status);const j=await r.json();return(j||[]).filter(x=>x.document).map(x=>({id:String(x.document.name).split('/').pop(),f:x.document.fields||{}}))}
+async function getAv(u){if(u in ST.av)return ST.av[u];ST.av[u]='';try{const d=await nf(FB+'/av2/'+u);ST.av[u]=d&&d.fields?V(d.fields,'d'):''}catch(e){}return ST.av[u]}
+async function getPres(u){try{const d=await nf(FB+'/pres/'+u);return d&&d.fields?(+V(d.fields,'t')||0):0}catch(e){return 0}}
+async function beat(){if(!NET.on||!MY()||document.visibilityState!='visible')return;try{await patch('pres/'+MY(),{t:Date.now()})}catch(e){}}
+setInterval(beat,60000);setTimeout(beat,8000);
+async function blkLoad(){const rows=await runQ('',{from:[{collectionId:'blk'}],where:{fieldFilter:{field:{fieldPath:'b'},op:'EQUAL',value:{stringValue:MY()}}},limit:200});ST.blk=rows.map(r=>({id:r.id,x:V(r.f,'x')}))}
+async function cvLoad(){const me=MY();const rows=await runQ('',{from:[{collectionId:'dm'}],where:{fieldFilter:{field:{fieldPath:'users'},op:'ARRAY_CONTAINS',value:{stringValue:me}}},limit:100});
+ ST.cv=rows.map(r=>{const u=(((r.f.users||{}).arrayValue||{}).values||[]).map(x=>x.stringValue);const oi=u[0]==me?1:0;return{id:r.id,o:u[oi],on:V(r.f,oi?'n2':'n1'),lt:+V(r.f,'lt')||0,lu:V(r.f,'lu'),lr:V(r.f,'lr')===true}}).sort((a,b)=>b.lt-a.lt)}
+async function dmLoad(){const cu=ST.cur;if(!cu)return;const rows=await runQ('dm/'+cu.c,{from:[{collectionId:'m'}],orderBy:[{field:{fieldPath:'ts'},direction:'ASCENDING'}],limit:200});
+ ST.msgs=rows.map(r=>({id:r.id,u:V(r.f,'u'),t:V(r.f,'t'),ts:+V(r.f,'ts')||0,r:V(r.f,'r')===true,rt:+V(r.f,'rt')||0}));
+ const un=ST.msgs.filter(m=>m.u!=MY()&&!m.r);let did=0;
+ for(const m of un){try{await patch('dm/'+cu.c+'/m/'+m.id,{r:true,rt:Date.now()});m.r=true;did++}catch(e){}}
+ if(did){try{await patch('dm/'+cu.c,{lr:true})}catch(e){}}}
+async function dmEnsure(){const cu=ST.cur;const p=[MY(),cu.o].sort();const me=S.n||'Hayran';const nm=x=>x==MY()?me:cu.on;
+ try{await nauth();await nf(FB+'/dm?documentId='+cu.c,{fields:{users:{arrayValue:{values:[{stringValue:p[0]},{stringValue:p[1]}]}},n1:{stringValue:nm(p[0])},n2:{stringValue:nm(p[1])},lt:{integerValue:'0'}}})}catch(e){}}
+
+window.dmOpen=async function(u,name){if(!NET.on||!MY()){toast('Bağlantı yok, biraz sonra dene');return}if(u==MY())return;ST.cur={c:cidOf(MY(),u),o:u,on:name||'Hayran'};ST.msgs=[];ST.init=0;ST.pt=0;go('dm')};
+window.dmOpenE=function(u,n){window.dmOpen(u,decodeURIComponent(n||''))};
+window.dmSend=async function(){const i=document.getElementById('dmin');const t=(i&&i.value||'').trim();if(!t)return;if(BAD.test(t)){toast('Uygun olmayan kelime içeriyor');return}if(ST.blk.some(b=>b.x==ST.cur.o)){toast('Bu kişiyi engelledin');return}const n=Date.now();if(n-ST.lastS<1500){toast('Biraz bekle');return}ST.lastS=n;i.value='';
+ try{await dmEnsure();await mkF('dm/'+ST.cur.c+'/m',{u:MY(),t:t.slice(0,300),ts:n,r:false});await patch('dm/'+ST.cur.c,{lt:n,lu:MY(),lr:false});await dmLoad();draw()}catch(e){toast('Gönderilemedi: '+String(e.message).slice(0,50))}};
+window.dmBlk=async function(){const cu=ST.cur;const b=ST.blk.find(x=>x.x==cu.o);try{if(b)await del('blk/'+b.id);else await mkF('blk',{b:MY(),x:cu.o,ts:Date.now()});await blkLoad();draw()}catch(e){toast('Olmadı: '+String(e.message).slice(0,40))}};
+
+function dmPageR(){const cu=ST.cur;if(!cu)return bk()+'<div class="c s">Sohbet seçilmedi.</div>';
+ if(!ST.init){ST.init=1;Promise.all([dmLoad(),getPres(cu.o).then(t=>{ST.pt=t}),getAv(cu.o),blkLoad()]).then(()=>{if(sub=='dm')draw()}).catch(e=>{ST.err=String(e.message).slice(0,50);if(sub=='dm')draw()})}
+ const bl=ST.blk.some(b=>b.x==cu.o);const st=ST.pt?(onl(ST.pt)?'🟢 Çevrimiçi':'Son görülme '+hm(ST.pt)):'';
+ const av=ST.av[cu.o]?`<img src="data:image/jpeg;base64,${ST.av[cu.o]}" style="width:44px;height:44px;border-radius:50%;object-fit:cover">`:'<div style="width:44px;height:44px;border-radius:50%;background:#ffffff1a;display:flex;align-items:center;justify-content:center">👤</div>';
+ let h=bk()+`<div class="r" style="align-items:center;gap:10px">${av}<div><b>${esc(cu.on)}</b><div class="s" style="font-size:12px">${st}</div></div></div>`;
+ h+=`<div class="r" style="margin-top:8px;gap:8px"><button class="g" style="width:auto" onclick="dmBlk()">${bl?'🔓 Engeli kaldır':'🚫 Engelle'}</button><button class="g" style="width:auto" onclick="rpt('dmcv','${cu.c}')">⚠️ Sohbeti bildir</button></div>`;
+ if(ST.err)h+=`<div class="c s">Yüklenemedi: ${esc(ST.err)}</div>`;
+ h+='<div id="dml" style="max-height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-top:10px">';
+ h+=ST.msgs.map(m=>{const me=m.u==MY();const tick=me?(m.r?' ✓✓ okundu'+(m.rt?' '+hm(m.rt):''):' ✓ iletildi'):'';return `<div style="align-self:${me?'flex-end':'flex-start'};max-width:78%;background:${me?'#1e6b4a':'#ffffff1a'};padding:8px 10px;border-radius:12px"><div style="white-space:pre-wrap">${esc(m.t)}</div><div class="s" style="font-size:11px;text-align:right">${hm(m.ts)}${tick}${me?'':` <a onclick="rpt('dm','${cu.c}/${m.id}')">⚠️</a>`}</div></div>`}).join('')||'<div class="c s">Henüz mesaj yok. İlk mesajı sen yaz.</div>';
+ h+='</div>';
+ h+=bl?'<div class="c s" style="margin-top:8px">Bu kişiyi engelledin. Mesaj gönderemezsin.</div>':`<div class="r" style="margin-top:8px"><input id="dmin" maxlength="300" placeholder="Mesaj yaz…" style="flex:1"><button class="b" style="width:auto" onclick="dmSend()">Gönder</button></div>`;
+ setTimeout(()=>{const e=document.getElementById('dml');if(e)e.scrollTop=e.scrollHeight},30);
+ return h}
+
+function dmsR(){if(!ST.cvInit){ST.cvInit=1;Promise.all([cvLoad(),blkLoad()]).then(()=>draw()).catch(e=>{ST.cvErr=String(e.message).slice(0,50);draw()})}
+ let h=bk()+'<h2>💬 Özel Mesajlar</h2><div class="c s">Birebir sohbetlerin. Mesajlar kalıcıdır.</div><button class="g" onclick="ST.cvInit=0;draw()">🔄 Yenile</button>';
+ if(ST.cvErr)h+=`<div class="c s">Yüklenemedi: ${esc(ST.cvErr)}</div>`;
+ const L=ST.cv.filter(c=>!ST.blk.some(b=>b.x==c.o));
+ L.forEach(c=>{if(!(c.o in ST.av))getAv(c.o).then(()=>draw())});
+ h+=L.map(c=>{const av=ST.av[c.o]?`<img src="data:image/jpeg;base64,${ST.av[c.o]}" style="width:40px;height:40px;border-radius:50%;object-fit:cover">`:'<div style="width:40px;height:40px;border-radius:50%;background:#ffffff1a;display:flex;align-items:center;justify-content:center">👤</div>';return `<div class="c" style="cursor:pointer" onclick="dmOpenE('${c.o}','${encodeURIComponent(c.on)}')"><div class="r" style="align-items:center;gap:10px">${av}<div style="flex:1"><b>${esc(c.on)}</b>${c.lu&&c.lu!=MY()&&!c.lr?' <span style="color:#ffd166">●</span>':''}</div></div></div>`}).join('');
+ if(!L.length&&ST.cvInit&&!ST.cvErr)h+='<div class="c s">Henüz sohbet yok. Bir profilden "💬 Mesaj gönder" ile başlat.</div>';
+ return h}
+
+function avPage(){const me=MY();return bk()+`<h2>🖼️ Profil resmim</h2><div class="c s">Küçük bir fotoğraf seç. Uygunsuz görseller kaldırılır.</div><div style="text-align:center;margin:12px 0"><img src="${ST.av[me]?'data:image/jpeg;base64,'+ST.av[me]:''}" style="width:120px;height:120px;border-radius:50%;object-fit:cover;background:#ffffff1a"></div><input type="file" accept="image/*" onchange="avUpload(this)" style="width:100%"><div class="s" style="margin-top:8px">Fotoğrafı yükleyince görünür.</div>`}
+window.avUpload=function(inp){const f=inp.files&&inp.files[0];if(!f)return;const url=URL.createObjectURL(f);const im=new Image();
+ im.onload=async()=>{try{const c=document.createElement('canvas');const s=128/Math.max(im.width,im.height);c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',0.7).split(',')[1];if(d.length>=60000){toast('Fotoğraf çok büyük');return}if(!NET.on){toast('Bağlantı yok');return}await patch('av2/'+MY(),{d});ST.av[MY()]=d;toast('✅ Profil resmi kaydedildi');draw()}catch(e){toast('Kaydedilmedi: '+String(e.message).slice(0,40))}finally{URL.revokeObjectURL(url)}};
+ im.onerror=()=>toast('Görsel okunamadı');im.src=url};
+
+// profil ekranına "Mesaj gönder" düğmesi
+const oR=window.openReal;window.openReal=async function(u){const r=await oR.apply(this,arguments);try{const d=document.getElementById('bp');if(d&&u&&u!=MY()&&!d.querySelector('[data-dm]')){const nm=encodeURIComponent(((d.querySelector('h2,b')||{}).innerText||'Hayran').slice(0,30));d.insertAdjacentHTML('beforeend',`<div data-dm style="padding:10px"><button class="b" onclick="dmOpenE('${u}','${nm}')">💬 Mesaj gönder</button></div>`)}}catch(e){}return r};
+
+SUBS.dms=dmsR;SUBS.dm=dmPageR;SUBS.avatar=avPage;SM.dms='tp';SM.dm='tp';SM.avatar='tp';
+// canlı görünüm: açık sohbet 4 sn'de bir yenilenir (yazarken yenilenmez), durum 30 sn'de bir
+setInterval(()=>{if(sub=='dm'&&ST.cur&&document.activeElement&&document.activeElement.id!='dmin')dmLoad().then(()=>{if(sub=='dm'&&document.activeElement.id!='dmin')draw()}).catch(()=>{})},4000);
+setInterval(()=>{if(sub=='dm'&&ST.cur)getPres(ST.cur.o).then(t=>{ST.pt=t;if(sub=='dm'&&document.activeElement.id!='dmin')draw()})},30000);
 })();
 </script>
 </body></html>
