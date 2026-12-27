@@ -243,7 +243,7 @@ const HUB={
 gm:['🎮 Oyunlar',[['#','Quiz'],['❓','Quiz','Tüm modlar: günlük, ani ölüm, bölüm quizleri…',"nav('play')"],['⚔️','Quiz Arenası','Rakip bul, düello yap, sıralamaya gir',"find()"],['🏆','Lig','Haftalık ve aylık sıralama',"nav('rank')"],['#','Eğlence'],['🃏','Kart Eşleştirme','Karakterleri eşleştir, hamsi kazan',"go('mem')"],['🐟','Dalga Kuşu','Dokun, uç, hamsi topla',"go('flp')"],['🎭','Kim Oynuyor?','Karakter–oyuncu eşleştirme, skor yap',"go('kim')"],['🔤','Kelime Avı','Karışık harflerden kelimeyi bul',"go('kel')"],['🏃','Platform Macerası','10 bölümlük hikâyeli macera',"go('plat')"],['#','Gelişim'],['📝','Yanlışlarım','Hata yaptığın soruları tekrar et',"go('wrong')"],['📊','Analiz','Konu başarın ve son maçların',"go('ana')"],['#','Ödül & Kredi'],['💳','Kredi Mağazası','Kredi al, oyun hakkı kazan',"go('cstore')"],['🏆','Sıralama Kuralları','Puanlar ve hamsi hediyeleri',"go('prize')"]]],
 dz:['📺 Dizi',[['#','Keşfet'],['📺','Bölümler','İzlediklerini işaretle, puanla',"go('eps')"],['⭐','Bölüm Puanlarım','Puanların ve yorumların',"go('epr')"],['ℹ️','Dizi Hakkında','Yapım, ekip ve çekim yerleri',"go('hakk')"],['🎬','Fragmanlar','YouTube\'da fragman ara',"go('trl')"],
 ['🔴','Canlı Yayın','Yayın varsa buradan izle',"go('live')"],['📸','Fotoğraflar','Fotoğraf galerisi',"go('fotg')"],['🎭','Karakterler','Oyuncu ve karakter bilgileri',"go('chars')"],['🎭','Ana Oyuncu Kadrosu','Fotoğraflar, Instagram ve IMDb',"go('cast')"],['#','Eğlence'],['🔮','Hangi Karakter Sensin?','Testi çöz, kartını paylaş',"go('test')"],['🃏','Koleksiyon','Karakter kartlarını topla',"go('coll')"]]],
-tp:['💬 Topluluk',[['#','Şimdi'],['🎬','Fan Akışı','Fragman ve fotoğraflar, yorum yap',"go('feed')"],['⚖️','Adil mi? Esme mi?','Zor seçimler, kimi seçersin?',"go('adil')"],['🧩','Teori Köşesi','Teorini yaz, haftalık konuları tartış',"go('club')"],['#','Yakında'],['📊','Anket & Oylama','Favori karakter, haftanın sorusu',"go('anket')"],['🗨️','Fan Chat','Genel oda, herkes yazabilir',"go('chat')"],['💬','Özel Mesajlar','Birebir sohbetler',"go('dms')"],['🖼️','Profil resmim','Fotoğrafını ekle',"go('avatar')"]]],
+tp:['💬 Topluluk',[['#','Şimdi'],['🎬','Fan Akışı','Fragman ve fotoğraflar, yorum yap',"go('feed')"],['⚖️','Adil mi? Esme mi?','Zor seçimler, kimi seçersin?',"go('adil')"],['🧩','Teori Köşesi','Teorini yaz, haftalık konuları tartış',"go('club')"],['#','Yakında'],['📊','Anket & Oylama','Favori karakter, haftanın sorusu',"go('anket')"],['🗨️','Fan Chat','Genel oda, herkes yazabilir',"go('chat')"],['💬','Özel Mesajlar','Birebir sohbetler',"go('dms')"],['🖼️','Profil resmim','Fotoğrafını ekle',"go('avatar')"],['👥','Hayranlar','Giriş yapan hayranlar',"go('users')"]]],
 up:['⚙️ Uygulama',[['#','Hesabım'],['👤','Profil','Adın, fotoğrafın, rozetlerin',"nav('prof')"],['🔐','Hesabım','Kullanıcı adı, çıkış, hesabı sil',"go('acc')"],['🛍️','Hamsi Mağazası','Çerçeve, unvan, tema',"go('shop')"],['⚙️','Ayarlar','Ses, müzik, titreşim',"go('set')"],['#','Destek'],['💛','Uygulamaya Destek','Reklam izle, destek ol',"go('sup')"],['⭐','Puanla','Uygulamayı değerlendir',"go('rate')"],['#','Yasal'],['🔒','Gizlilik Politikası','Verilerin nasıl kullanılır',"lgv('priv')"],['📄','Kullanım Şartları','Kurallar ve sorumluluk',"lgv('terms')"],['🚫','Engellediklerim','Engellenen kullanıcılar',"go('blk')"],['📤','Uygulamayı Paylaş','Arkadaşlarına öner',"shareApp()"]]]};
 const PAL=['#2b7fd9,#0a3a8a','#d9772b,#8a3b0a','#8a5bd9,#3b1a8a','#d92b6e,#7a0a3a','#2bd98f,#0a8a52','#d9b72b,#7a6200','#2bb8d9,#0a5a7a','#d94a2b,#7a1a0a'],PO={gm:1,dz:0,tp:4,up:2},BN={gm:['#d9772b,#04101f','Quiz, arena, oyunlar ve ödüller'],dz:['#1d6fa5,#04101f','Bölümler, fragmanlar, oyuncular'],tp:['#0a8a52,#04101f','Paylaş, oyla, tartış'],up:['#8a5bd9,#04101f','Hesabın, ayarlar ve destek']};
 function hub(k,pre=''){const h=HUB[k];let n=0,o='',g='';const fl=()=>{if(g){o+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${g}</div>`;g=''}};
@@ -1500,7 +1500,7 @@ async function del(path){await nauth();const r=await fetch(FB+'/'+path,{method:'
 async function runQ(parent,q){await nauth();const base=parent?FB+'/'+parent:FB;const r=await fetch(base+':runQuery',{method:'POST',headers:H(),body:JSON.stringify({structuredQuery:q})});if(!r.ok)throw new Error('HTTP'+r.status);const j=await r.json();return(j||[]).filter(x=>x.document).map(x=>({id:String(x.document.name).split('/').pop(),f:x.document.fields||{}}))}
 async function getAv(u){if(u in ST.av)return ST.av[u];ST.av[u]='';try{const d=await nf(FB+'/av2/'+u);ST.av[u]=d&&d.fields?V(d.fields,'d'):''}catch(e){}return ST.av[u]}
 async function getPres(u){try{const d=await nf(FB+'/pres/'+u);return d&&d.fields?(+V(d.fields,'t')||0):0}catch(e){return 0}}
-async function beat(){if(!NET.on||!MY()||document.visibilityState!='visible')return;try{await patch('pres/'+MY(),{t:Date.now()})}catch(e){}}
+async function beat(){if(!NET.on||!MY()||document.visibilityState!='visible')return;try{await patch('pres/'+MY(),{t:Date.now(),n:String(S.n||'Hayran').slice(0,20)})}catch(e){}}
 setInterval(beat,60000);setTimeout(beat,8000);
 async function blkLoad(){const rows=await runQ('',{from:[{collectionId:'blk'}],where:{fieldFilter:{field:{fieldPath:'b'},op:'EQUAL',value:{stringValue:MY()}}},limit:200});ST.blk=rows.map(r=>({id:r.id,x:V(r.f,'x')}))}
 async function cvLoad(){const me=MY();const rows=await runQ('',{from:[{collectionId:'dm'}],where:{fieldFilter:{field:{fieldPath:'users'},op:'ARRAY_CONTAINS',value:{stringValue:me}}},limit:100});
@@ -1554,6 +1554,35 @@ SUBS.dms=dmsR;SUBS.dm=dmPageR;SUBS.avatar=avPage;SM.dms='tp';SM.dm='tp';SM.avata
 // canlı görünüm: açık sohbet 4 sn'de bir yenilenir (yazarken yenilenmez), durum 30 sn'de bir
 setInterval(()=>{if(sub=='dm'&&ST.cur&&document.activeElement&&document.activeElement.id!='dmin')dmLoad().then(()=>{if(sub=='dm'&&document.activeElement.id!='dmin')draw()}).catch(()=>{})},4000);
 setInterval(()=>{if(sub=='dm'&&ST.cur)getPres(ST.cur.o).then(t=>{ST.pt=t;if(sub=='dm'&&document.activeElement.id!='dmin')draw()})},30000);
+})();
+</script>
+<script>// hayranlar.js — giriş yapan hayranların listesi (pres koleksiyonundan), profil açılır
+(function(){
+const HZ={us:[],err:'',init:0};
+window.HZ=HZ;
+const MY=()=>NET.uid||'';
+async function hzLoad(){
+ await nauth();
+ const r=await fetch(FB+':runQuery',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+NET.tk},body:JSON.stringify({structuredQuery:{from:[{collectionId:'pres'}],orderBy:[{field:{fieldPath:'t'},direction:'DESCENDING'}],limit:200}})});
+ if(!r.ok)throw new Error('HTTP'+r.status);
+ const j=await r.json();
+ HZ.us=(j||[]).filter(x=>x.document).map(x=>{const f=x.document.fields||{};return{u:String(x.document.name).split('/').pop(),t:+((f.t||{}).integerValue)||0,n:((f.n||{}).stringValue)||'Hayran'}});
+}
+function hzPage(){
+ if(!HZ.init){HZ.init=1;Promise.all([hzLoad(),(typeof ST_DM!=='undefined'&&ST_DM.blk.length===0)?Promise.resolve():null]).then(()=>{if(sub=='users')draw()}).catch(e=>{HZ.err=String(e.message).slice(0,50);if(sub=='users')draw()})}
+ const me=MY();const now=Date.now();
+ const bl=(typeof ST_DM!=='undefined'&&ST_DM.blk)?ST_DM.blk.map(b=>b.x):[];
+ const L=HZ.us.filter(x=>x.u!=me&&!bl.includes(x.u));
+ L.forEach(x=>{if(typeof ST_DM!=='undefined'&&!(x.u in ST_DM.av)){ST_DM.av[x.u]='';nf(FB+'/av2/'+x.u).then(d=>{ST_DM.av[x.u]=d&&d.fields?((d.fields.d||{}).stringValue||''):'';if(sub=='users')draw()}).catch(()=>{})}});
+ let h=bk()+'<h2>👥 Hayranlar</h2><div class="c s">Uygulamaya giriş yapmış hayranlar. 🟢 = şu an çevrimiçi. Birine dokun, profilini gör ve mesaj gönder.</div><button class="g" onclick="HZ.init=0;draw()">🔄 Yenile</button>';
+ if(HZ.err)h+=`<div class="c s">Yüklenemedi: ${esc(HZ.err)}</div>`;
+ h+=L.map(x=>{const on=now-x.t<120000;const av=(typeof ST_DM!=='undefined'&&ST_DM.av[x.u])?`<img src="data:image/jpeg;base64,${ST_DM.av[x.u]}" style="width:40px;height:40px;border-radius:50%;object-fit:cover">`:'<div style="width:40px;height:40px;border-radius:50%;background:#ffffff1a;display:flex;align-items:center;justify-content:center">👤</div>';
+  const st=on?'🟢 Çevrimiçi':'Son görülme '+new Date(x.t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  return `<div class="c" style="cursor:pointer" onclick="openReal('${x.u}')"><div class="r" style="align-items:center;gap:10px">${av}<div><b>${esc(x.n)}</b><div class="s" style="font-size:12px">${st}</div></div></div></div>`}).join('');
+ if(!L.length&&!HZ.err&&HZ.init)h+='<div class="c s">Henüz kimse görünmüyor. Uygulamayı yeni sürümle açan hayranlar burada çıkar.</div>';
+ return h}
+SUBS.users=hzPage;SM.users='tp';
+setInterval(()=>{if(sub=='users'){HZ.init=0;draw()}},60000);
 })();
 </script>
 </body></html>
