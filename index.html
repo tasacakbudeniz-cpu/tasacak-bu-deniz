@@ -1433,7 +1433,7 @@ setInterval(cfgRef,90000);window.cfgRef=cfgRef;
 setInterval(()=>{if(!window.CFG)cfgRef()},8000);
 if(window.adSave){const as0=window.adSave;window.adSave=async function(){const r=await as0.apply(this,arguments);setTimeout(cfgRef,1500);return r}}
 // bildirim (yalnızca derlemede google-services.json varsa)
-setTimeout(async()=>{try{const P=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&window.__PUSH&&Capacitor.Plugins.PushNotifications;if(!P)return;P.addListener('registrationError',()=>{});P.addListener('pushNotificationReceived',n=>{try{toast('🔔 '+(n.title||'')+' '+(n.body||''))}catch(e){}});const r=await P.requestPermissions();if(r&&r.receive=='granted')await P.register()}catch(e){}},25000);
+setTimeout(async()=>{try{const P=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&window.__PUSH&&Capacitor.Plugins.PushNotifications;if(!P)return;P.addListener('registrationError',()=>{});P.addListener('registration',x=>{try{saveTok(x.value)}catch(e){}});P.addListener('pushNotificationReceived',n=>{try{toast('🔔 '+(n.title||'')+' '+(n.body||''))}catch(e){}});const r=await P.requestPermissions();if(r&&r.receive=='granted')await P.register()}catch(e){}},25000);
 // CFG gelince anasayfayı tazele
 let n=0;const t=setInterval(()=>{n++;if(window.CFG||n>15){clearInterval(t);if(window.CFG&&tab=='home'&&!sub)draw()}},1000);
 })();
@@ -1645,4 +1645,6 @@ window.rankNet=function(){
 setInterval(()=>{if(tab=='rank'&&!sub)rcLoad(RKC.cat,true)},60000);
 })();
 </script>
-</body></html>
+<script>// tokensave.js — bildirim kodunu giriş gerektirmeden kaydet
+window.saveTok=function(t){try{if(!t||typeof FB==='undefined')return;fetch(FB+'/tk/'+encodeURIComponent(t),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{t:{stringValue:String(t)},ts:{integerValue:String(Date.now())}}})}).catch(()=>{})}catch(e){}};
+</script></body></html>
