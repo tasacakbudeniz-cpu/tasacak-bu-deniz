@@ -1646,7 +1646,7 @@ setInterval(()=>{if(tab=='rank'&&!sub)rcLoad(RKC.cat,true)},60000);
 })();
 </script>
 <script>// tokensave.js — bildirim kodunu giriş gerektirmeden kaydet
-window.saveTok=function(t){try{if(!t||typeof FB==='undefined')return;fetch(FB+'/tk/'+encodeURIComponent(t),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{t:{stringValue:String(t)},ts:{integerValue:String(Date.now())}}})}).catch(()=>{})}catch(e){}};
+window.saveTok=function(t){try{if(!t||typeof FB==='undefined')return;window.__TOK=t;let lg='tr';try{lg=localStorage.getItem('tbdlang')||'tr'}catch(e){}fetch(FB+'/tk/'+encodeURIComponent(t),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{t:{stringValue:String(t)},ts:{integerValue:String(Date.now())},l:{stringValue:lg}}})}).catch(()=>{})}catch(e){}};
 </script><script>// lang.js — dil seçici, çeviri tablosu (Türkçe kaynak metin → çeviri), Arapça sağdan sola
 (function(){
 const LANGS=[['tr','Türkçe'],['en','English'],['ar','العربية'],['de','Deutsch'],['az','Azərbaycan dili'],['tk','Türkmençe'],['ky','Кыргызча']];
@@ -1670,7 +1670,7 @@ function picker(){if(document.getElementById('lngov'))return;const o=document.cr
  o.innerHTML='<div style="width:100%;max-width:340px;text-align:center"><div style="font-size:44px">🌊</div><h2 style="margin:8px 0">Dil seçin · Choose language</h2><div style="display:grid;gap:10px;margin-top:14px">'+LANGS.map(x=>'<button class="b" style="padding:14px;font-size:17px" onclick="tbdSetLang(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>';
  document.body.append(o)}
 window.tbdPicker=picker;
-window.tbdSetLang=function(c){L=c;try{localStorage.setItem('tbdlang',c)}catch(e){}const o=document.getElementById('lngov');if(o)o.remove();RX={};apply();if(typeof draw==='function')try{draw()}catch(e){}};
+window.tbdSetLang=function(c){L=c;try{localStorage.setItem('tbdlang',c)}catch(e){}if(window.__TOK&&window.saveTok)window.saveTok(window.__TOK);const o=document.getElementById('lngov');if(o)o.remove();RX={};apply();if(typeof draw==='function')try{draw()}catch(e){}};
 setTimeout(()=>{let has=false;try{has=!!localStorage.getItem('tbdlang')}catch(e){}if(!has)picker();else apply()},1200);
 })();
 </script></body></html>
